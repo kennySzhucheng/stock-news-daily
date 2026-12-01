@@ -1,1 +1,1 @@
-{"date": "2026-12-01", "slot": "pm", "generated_at": "2026-12-01 04:52:58", "gate_open": false, "recorded": 0, "reason": "gate_closed", "detail": "最新报价停在 20261130 16:14，今日（20261201）尚未交易"}
+{"date": "2026-12-01", "slot": "pm", "generated_at": "2026-12-01 16:12:45", "gate_open": true, "recorded": 5, "reason": "ok", "detail": "新入账 5 条"}
