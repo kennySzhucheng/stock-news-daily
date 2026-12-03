@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "slot": "pm",
+  "push_ok": true,
+  "push_detail": "pushid=72776154",
+  "sentiment_ok": true,
+  "warn": "",
+  "analysis_ok": true,
+  "analysis_chars": 5636,
+  "analysis_conclusion_ok": true,
+  "analysis_violations": "",
+  "news_count": 180,
+  "quotes_count": 54,
+  "llm_batches": 9,
+  "llm_failed_batches": 0,
+  "run_number": "332",
+  "event": "workflow_dispatch",
+  "generated_at": "2026-12-03 16:07:54"
+}
