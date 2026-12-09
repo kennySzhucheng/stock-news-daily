@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>股市情报日报 · 2026-12-10 盘后</title>
+<style>
+:root{
+  /* 财经媒体风 · 浅色纸面主调：暖白底 / 墨色字 / 细线分割，
+     红绿只上数字，强调色用墨蓝（红绿已被涨跌独占） */
+  --bg:#f7f4ee; --bg2:#efeae1; --card:#ffffff; --border:#ddd6c9;
+  --ink:#1f1d1a; --text:#2b2822; --muted:#7a746a;
+  --accent:#1e4d7a; --warn:#9a6b12;
+  --up:#c4362b; --down:#12734f; --flat:#7a746a;
+  --confirmed:#1e4d7a; --unverified:#9a6b12;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun","Noto Serif CJK SC",
+    "Source Han Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15161a; --bg2:#1c1d22; --card:#1c1d22; --border:#2e2f36;
+    --ink:#f0ede6; --text:#ddd9d1; --muted:#97918a;
+    --accent:#7fb0e0; --warn:#e0a94e;
+    --up:#ff6b5e; --down:#3fbd8a; --flat:#97918a;
+    --confirmed:#7fb0e0; --unverified:#e0a94e;
+  }
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:var(--sans);
+  line-height:1.78; font-size:16px; padding:0 0 48px;
+  max-width:760px; margin:0 auto;
+}
+a{color:var(--accent); text-decoration:none; word-break:break-all;}
+/* 报头：报纸双线（粗上细下），无色块无 emoji */
+header.hero{
+  padding:0 16px 8px; background:var(--bg);
+  border-top:4px solid var(--ink); border-bottom:1px solid var(--ink);
+}
+header.hero .kicker{
+  font:12px/1.6 var(--sans); letter-spacing:.18em; color:var(--muted);
+  padding-top:14px;
+}
+header.hero h1{
+  font-family:var(--serif); font-size:26px; font-weight:700;
+  letter-spacing:.02em; line-height:1.25;
+}
+header.hero .date{
+  color:var(--muted); font-size:12.5px; letter-spacing:.06em;
+  margin-top:8px; padding-top:6px; border-top:1px solid var(--border);
+}
+@media (min-width:600px){
+  header.hero h1{font-size:32px;}
+}
+.summary-box{
+  margin:16px 16px 0; padding:14px 16px; background:var(--bg2);
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  font-size:16px;
+}
+main{padding:0 12px;}
+section.block{margin:24px 8px;}
+section.block > h2,
+section.block > details > summary > h2{
+  font-family:var(--serif); font-size:18px; font-weight:700;
+  margin-bottom:12px; padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+  counter-increment:sec;
+}
+/* 版块序号：纯 CSS 计数（01 02 03），不动模板结构。
+   **计数器必须在 main 上 reset 一次**（2026-10-08 修）：没有这句时每个 h2 各自
+   从 0 起算，全篇序号都是「01」——日报里四个版块全写 01，索引页新加的两个标题
+   也会各写一个 01。这一句让上面那句注释里的「01 02 03」真正成立。 */
+main{counter-reset:sec;}
+section.block > h2::before,
+section.block > details > summary > h2::before{
+  content:counter(sec,decimal-leading-zero) " ";
+  font:400 12px/1 var(--sans); color:var(--muted);
+  letter-spacing:.1em; margin-right:8px; vertical-align:2px;
+}
+@media (min-width:600px){
+  section.block > h2,
+  section.block > details > summary > h2{font-size:20px;}
+}
+/* 分板块新闻默认折叠：它占全文八成篇幅（实测 09-24 盘后 24888/31592 字），
+   展开着会把真正有判断价值的前四块内容淹在几十屏新闻下面 */
+section.block > details > summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center;
+  justify-content:space-between; gap:10px; padding:4px 0;
+  user-select:none; -webkit-tap-highlight-color:transparent;
+}
+section.block > details > summary::-webkit-details-marker{display:none;}
+section.block > details > summary::marker{content:"";}
+section.block > details > summary > h2{margin-bottom:0;}
+section.block > details > summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.fold-hint{font-size:13px; color:var(--muted); white-space:nowrap;}
+.fold-label::after{content:"展开";}
+details[open] > summary .fold-label::after{content:"收起";}
+/* 折叠箭头：CSS 三角，替代 ▸ 字符 */
+.fold-arrow{
+  display:inline-block; width:0; height:0; margin-left:6px;
+  border-left:5px solid currentColor; border-top:4px solid transparent;
+  border-bottom:4px solid transparent; transition:transform .15s ease;
+}
+details[open] > summary .fold-arrow{transform:rotate(90deg);}
+.news-group{margin-bottom:18px;}
+.news-group h3{
+  font-family:var(--serif); font-size:15.5px; color:var(--ink); font-weight:700;
+  margin:14px 0 8px; display:flex; align-items:center; gap:8px;
+}
+.news-group h3 .count{
+  background:none; color:var(--muted); font:400 12px var(--sans);
+  padding:0; border:0;
+}
+/* 新闻条目流：细线分隔，非卡片 */
+.news-card{
+  background:transparent; border:0; border-bottom:1px solid var(--border);
+  padding:14px 0; margin-bottom:0;
+}
+.news-card:last-of-type{border-bottom:0;}
+.news-text{font-size:15px; word-break:break-word;}
+.news-meta{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  margin-top:8px; font-size:13px; color:var(--muted);
+}
+.badge{
+  display:inline-block; font-size:12px; padding:1px 7px;
+  border-radius:2px; line-height:1.5; white-space:nowrap;
+}
+.badge.confirmed{background:none; color:var(--confirmed); border:1px solid var(--confirmed);}
+.badge.unverified{background:none; color:var(--unverified); border:1px solid var(--unverified);}
+/* confirmed 徽章后的来源清单：沿用页面 token（--muted），不引入新颜色。
+   .news-meta 已是 flex-wrap，手机上整段会折到下一行，不会撑破版心。 */
+.src-list{font-size:12px; color:var(--muted); line-height:1.5; min-width:0; overflow-wrap:anywhere;}
+/* 跨天事件追踪标记（2026-10-05，M2 的 continuing）：high 是"确认了同一事件在
+   持续发酵"，low 只是"疑似"，所以 low 用更弱的样式（灰、无边框强调）。
+   只用既有 token（--accent / --muted / --border），不引入新颜色。 */
+.badge.continuing{background:none; color:var(--accent); border:1px solid var(--accent);}
+.badge.continuing.weak{color:var(--muted); border-color:var(--border);}
+.badge.senti{border:1px solid var(--border);}
+.badge.senti.up{color:var(--up); border-color:var(--up); background:none;}
+.badge.senti.down{color:var(--down); border-color:var(--down); background:none;}
+.badge.senti.flat{color:var(--flat);}
+.tag{
+  font-size:12px; padding:1px 6px; border-radius:2px;
+  background:var(--bg2); border:0; color:var(--muted);
+}
+.tag.stock{color:var(--accent); border:1px solid var(--accent); background:none;}
+.src-link{font-size:13px;}
+.table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:0; border:1px solid var(--border);}
+table.quote-table{width:100%; border-collapse:collapse; background:var(--bg); font-size:14px; min-width:420px; font-variant-numeric:tabular-nums;}
+table.quote-table th, table.quote-table td{
+  padding:10px 12px; text-align:left; border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+table.quote-table thead th{
+  background:var(--bg2); color:var(--muted); font-weight:600; font-size:12px;
+  letter-spacing:.06em;
+}
+.q-name{font-weight:600;}
+.q-code{display:block; font-size:12px; color:var(--muted); font-weight:400;}
+.q-mkt{color:var(--muted); font-size:13px;}
+/* 非沪深 A 股单独一栏（2026-10-04）：降饱和 + 子标题说明，避免与主表混为一谈 */
+.muted-table{opacity:.72;}
+.q-sub-title{
+  margin:14px 0 8px; font-size:13px; font-weight:600; color:var(--muted);
+  border-top:1px solid var(--line); padding-top:10px;
+}
+.q-sub-note{font-weight:400; margin-left:8px;}
+.up{color:var(--up);} .down{color:var(--down);} .flat{color:var(--flat);}
+/* 市场分析正文：去卡片化，靠排版层次立结构 */
+.analysis{
+  background:transparent; border:0;
+  padding:0; font-size:15px;
+}
+.analysis h1,.analysis h2,.analysis h3{margin:16px 0 8px; line-height:1.4; font-family:var(--serif);}
+.analysis h1{font-size:20px;} .analysis h2{font-size:18px;} .analysis h3{font-size:16px;}
+.analysis p{margin:8px 0;}
+.analysis ul,.analysis ol{margin:8px 0 8px 22px;}
+.analysis li{margin:4px 0;}
+.analysis hr{border:none; border-top:1px solid var(--border); margin:16px 0;}
+.analysis .md-table{border-collapse:collapse; margin:12px 0; font-size:14px; display:block; overflow-x:auto; max-width:100%;}
+.analysis .md-table th,.analysis .md-table td{
+  border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top;
+}
+.analysis .md-table th{background:var(--bg2); white-space:nowrap;}
+.analysis strong{color:var(--ink);}
+/* 行内引用编号 [n] → 上标弱化；连排时补逗号避免数字粘连误读 */
+.cite-n{font-size:.72em; color:var(--muted); letter-spacing:.02em;
+  vertical-align:super; line-height:1;}
+.cite-n + .cite-n::before{content:",";}
+/* 风险声明：双线规线页脚 */
+footer.risk{
+  margin:28px 8px 8px; padding:16px 0 8px; background:transparent;
+  border:0; border-top:3px double var(--ink); border-radius:0;
+  font-size:13px; color:var(--muted); line-height:1.6;
+}
+footer.risk h3{font-family:var(--serif); font-size:14px; color:var(--ink); margin-bottom:6px;}
+.muted{color:var(--muted);} .small{font-size:13px;} .empty{color:var(--muted); padding:12px 0;}
+.index-item{
+  display:block; background:transparent; border:1px solid var(--border);
+  border-radius:0; padding:14px 16px; margin-bottom:10px; color:var(--text);
+}
+.index-item .d{font-weight:600; font-family:var(--serif); font-size:16px;}
+.index-item .s{color:var(--muted); font-size:13px;}
+.latest-item{border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); margin-bottom:18px;}
+/* 索引页底部：网页版门户入口 */
+.web-entry{
+  display:block; color:var(--text); text-decoration:none;
+  border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:0; padding:14px 16px; margin-top:22px;
+}
+.web-entry .d{font-weight:600; font-family:var(--serif); font-size:16px; color:var(--ink);}
+.web-entry .s{color:var(--muted); font-size:13px; margin-top:3px;}
+.web-entry .go{color:var(--accent); font-size:13px; margin-top:8px;}
+.web-entry:hover .d{color:var(--accent);}
+
+/* 时段徽章：盘前 / 盘后 */
+.slot-badge{
+  display:inline-block; font-size:12px; padding:1px 7px; border-radius:2px;
+  margin-right:6px; vertical-align:1px; white-space:nowrap;
+}
+.slot-badge.am{background:none; color:var(--warn); border:1px solid var(--warn);}
+.slot-badge.pm{background:none; color:var(--accent); border:1px solid var(--accent);}
+
+/* 定时延迟提示条 */
+.delay-banner{
+  margin:12px 16px 0; padding:10px 14px; border-radius:0;
+  background:var(--bg2); border:0; border-left:3px solid var(--warn);
+  font-size:13px; line-height:1.6; color:var(--text);
+}
+.delay-banner b{color:var(--warn);}
+
+/* 顶部版块跳转：竖线分隔的文字索引（报刊目录式），非胶囊 */
+nav.toc{
+  display:flex; gap:0; padding:10px 16px; background:var(--bg);
+  border-bottom:1px solid var(--border); overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+nav.toc a{
+  font-size:13px; padding:4px 10px; white-space:nowrap;
+  background:none; border:0; color:var(--text);
+}
+nav.toc a:first-child{padding-left:0;}
+nav.toc a + a{border-left:1px solid var(--border);}
+nav.toc a:hover{color:var(--accent);}
+section.block{scroll-margin-top:8px;}
+section.block > h2{display:flex; align-items:center; gap:8px;}
+.h2-count{
+  font-size:12.5px; font-weight:400; color:var(--muted);
+  background:none; border:0; padding:0;
+}
+
+/* 候选观察清单（M10）。折叠的 h3 需要自己一份标题样式 —— 上面那条
+   `section.block > details > summary > h2` 只管 h2，h3 拿不到。 */
+section.block > details > summary > h3{
+  font-family:var(--serif); font-size:16px; font-weight:700; margin-bottom:0;
+  padding-bottom:6px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:8px;
+}
+.pick-note{font-size:12.5px; color:var(--muted); line-height:1.6; margin:0 0 12px;}
+.pick-empty{font-size:13.5px; color:var(--muted); background:var(--bg2);
+  border:0; border-radius:0; padding:12px 14px;}
+.pick-card{background:transparent; border:0; border-bottom:1px solid var(--border);
+  border-radius:0; padding:14px 0; margin-bottom:0;}
+.pick-card:last-of-type{border-bottom:0;}
+.pick-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:15px;}
+.pick-conf{font-size:11.5px; color:var(--muted); border:1px solid var(--border);
+  border-radius:2px; padding:1px 7px;}
+.pick-tag{font-size:11px; color:var(--accent); border:1px solid var(--accent);
+  border-radius:2px; padding:1px 6px;}
+/* 趋势/波动徽章（2026-10-20）：用颜色让"逆势/高波动"一眼可辨，不用读长句 */
+.risk-badge{font-size:11px; border-radius:2px; padding:1px 6px; margin-left:6px;
+  border:1px solid var(--border); color:var(--muted); background:transparent;}
+.risk-badge.risk-warn{color:#B23A2E; border-color:#B23A2E; background:#FBEDEA;}
+.risk-badge.risk-ok{color:#12734F; border-color:#12734F; background:#EAF6F1;}
+.risk-badge.risk-flat{color:#9A6B12; border-color:#D9B96A; background:#FBF3E2;}
+.risk-warn-text{color:#B23A2E;}
+.pick-riskline{margin:6px 0 2px; font-size:13px; color:var(--text);}
+/* 连续推荐标记（2026-10-05）：同名、相邻记录日 ≤3 自然日的行已合并成这一条。
+   与 .pick-tag 同版式（既有 token），但语义不同故单独一类，免得改 .pick-tag
+   时把"板块"标签一起改了。 */
+.pick-streak{font-size:11px; color:var(--warn); border:1px solid var(--warn);
+  border-radius:2px; padding:1px 6px;}
+.pick-logic{font-size:14px; line-height:1.65; margin:8px 0 6px;}
+.pick-inval{font-size:13px; line-height:1.6; margin:0; color:var(--muted);}
+.pick-inval b{color:var(--text);}
+/* 推翻条件核查（2026-10-05）：triggered 是"逻辑破产"，要一眼看见；
+   未核查/未触发/无法判断都归为弱提示。沿用既有 token（--up 在浅色里就是红）。 */
+.pick-inval-check{font-size:13px; line-height:1.6; margin:4px 0 0; color:var(--muted);}
+.pick-inval-check b{color:var(--text);}
+.pick-inval-check.inv-triggered{color:var(--up); border-left:3px solid currentColor;
+  padding-left:8px;}
+.pick-inval-check.inv-triggered b{color:var(--up);}
+.pick-inval-warn{color:var(--up) !important; font-weight:600;}
+.pick-foot{font-size:12px; color:var(--muted); margin-top:8px;
+  display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.pick-ref{background:var(--bg2); border:0;
+  border-radius:2px; padding:0 5px;}
+/* 回填明细：逐条列出，跑输的与跑赢的同版式同字号 */
+.pick-row{background:transparent; border:0; border-bottom:1px solid var(--border);
+  border-radius:0; padding:12px 0; margin-bottom:0;}
+.pick-row:last-of-type{border-bottom:0;}
+.pick-row-head{font-size:13px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.pick-base{font-size:12px; color:var(--muted);}
+.pick-tiers{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.pick-tier{flex:1 1 84px; background:var(--bg2); border:1px solid var(--border);
+  border-radius:0; padding:6px 8px; font-size:13px; display:flex;
+  flex-direction:column; gap:2px; font-variant-numeric:tabular-nums;}
+.pick-tier-k{font-size:11px; color:var(--muted);}
+.pick-alpha{font-size:11.5px; color:var(--muted);}
+.pick-pending{font-size:12px; color:var(--muted);}
+.pick-lag{font-size:10.5px; color:var(--muted); border:1px solid var(--border);
+  border-radius:2px; padding:0 5px; margin-left:4px;}
+.pick-stats{font-size:13px; background:var(--bg2); border:0;
+  border-radius:0; padding:8px 12px; margin:0 0 10px; line-height:1.7;}
+/* 候选分组（2026-10-04 盘前通道）：盘前（今日可执行）在前、盘后（收盘复盘后记录）
+   在后；两组都有时才渲染标题（只有一组时没有可比对象）。沿用版块标题的衬线字号
+   与细线，不引入新颜色。 */
+.pick-group{margin-top:14px;}
+.pick-group-title{
+  font-family:var(--serif); font-size:15.5px; font-weight:700; color:var(--ink);
+  margin:14px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:8px;
+}
+/* 盘前条目独有的两行：关注区间 / 触发条件。字段为空串时整行不渲染，
+   不会留下「关注区间：」后面空着的一行。 */
+.pick-plan{font-size:13px; line-height:1.65; margin:0 0 4px;}
+.pick-plan b{color:var(--text);}
+
+/* 索引页：按日期分组 */
+.day-group{
+  background:transparent; border:0; border-bottom:1px solid var(--border);
+  border-radius:0; padding:14px 0; margin-bottom:0;
+}
+.day-group:last-of-type{border-bottom:0;}
+.day-date{font-family:var(--serif); font-weight:700; font-size:17px; margin-bottom:8px;}
+.day-links{display:flex; flex-wrap:wrap; gap:8px;}
+.slot-link{
+  display:flex; align-items:center; gap:8px; flex:1 1 120px;
+  padding:8px 12px; border-radius:0; background:var(--bg2);
+  border:1px solid var(--border); color:var(--text); font-size:14px;
+}
+.slot-link.am{border-left:3px solid var(--unverified);}
+.slot-link.pm{border-left:3px solid var(--accent);}
+.slot-link.na{border-left:3px solid var(--border);}
+.slot-link.na .slot-name{color:var(--muted);}
+.slot-link .slot-go{margin-left:auto; color:var(--muted); font-size:12px;}
+.day-latest{margin-top:8px; font-size:13px; text-align:right;}
+
+/* 索引页「今日速览」（2026-10-08）：手机上打开首页要一眼看到"今天发生了什么"。
+   窄屏（320~430）用两列小格子 + 卡片，**不用宽表格**，所以不会横向滚动。
+   配色与字号全部沿用上面的 token 与衬线标题，不引入新颜色。 */
+.brief-concl{
+  margin:0 0 12px; padding:12px 14px; background:var(--bg2);
+  border-left:3px solid var(--accent); font-size:15px; line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.brief-bias{
+  display:inline-block; font-size:12px; padding:1px 8px; border-radius:2px;
+  margin-right:8px; vertical-align:1px; white-space:nowrap;
+  border:1px solid currentColor;
+}
+.brief-bias.up{color:var(--up);}
+.brief-bias.down{color:var(--down);}
+.brief-bias.flat{color:var(--flat);}
+.brief-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0;}
+.brief-cell{
+  background:var(--bg2); border:1px solid var(--border); padding:8px 10px;
+  min-width:0;
+}
+.brief-cell .k{font-size:12px; color:var(--muted);}
+.brief-cell .v{
+  font-family:var(--serif); font-size:20px; font-weight:700; color:var(--ink);
+  line-height:1.35; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.brief-cell .v.na{font-size:14px; font-weight:400; color:var(--muted);}
+.brief-sub{
+  font-family:var(--serif); font-size:15px; font-weight:700; color:var(--ink);
+  margin:16px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:8px;
+}
+.brief-pick{border-bottom:1px solid var(--border); padding:10px 0;}
+.brief-pick:last-of-type{border-bottom:0;}
+.brief-pick .bp-head{
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:14.5px;
+}
+.brief-zone{
+  font-size:12.5px; color:var(--muted); line-height:1.6; margin-top:5px;
+  overflow-wrap:anywhere;
+}
+.brief-links{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px;}
+.brief-link{
+  display:block; min-width:0; padding:10px 12px; background:var(--card);
+  border:1px solid var(--border); border-left:3px solid var(--accent); color:var(--text);
+}
+.brief-link .t{display:block; font-size:14px; font-weight:600; color:var(--ink);}
+.brief-link .s{display:block; font-size:12px; color:var(--muted); margin-top:2px;}
+.brief-link:hover .t{color:var(--accent);}
+@media (min-width:600px){
+  .brief-grid{grid-template-columns:repeat(4,1fr);}
+  .brief-links{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">STOCK NEWS DAILY</div>
+  <h1>股市情报日报</h1>
+  <div class="date">
+    <span class="slot-badge pm">盘后</span>
+    2026-12-10 · AI 自动生成 · 仅供参考
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#market">市场分析</a>
+  <a href="#picks">候选清单</a>
+  <a href="#quotes">个股行情</a>
+  <a href="#news">分板块新闻</a>
+</nav>
+
+
+
+<div class="summary-box">今日市场：今日新闻面呈现&quot;国内政策温和偏暖、海外扰动加剧&quot;的分化格局：国内方面，重大工程资</div>
+
+<main>
+  <section class="block" id="market">
+    <h2>市场分析</h2>
+    <div class="analysis"><h1 class='md-h1'>今日市场分析</h1>
+<h2 class='md-h2'>一、市场情绪概览</h2>
+<p>今日新闻面呈现&quot;国内政策温和偏暖、海外扰动加剧&quot;的分化格局：国内方面，重大工程资金保障加力<sup class="cite-n">0</sup>、7天期资金价格降至近79个月低位<sup class="cite-n">1</sup>、A股回购增持持续升温<sup class="cite-n">27</sup>，流动性环境偏宽松；海外方面，美联储加息25个基点落地<sup class="cite-n">111</sup>、英伟达披露内控重大缺陷及多项监管调查<sup class="cite-n">50</sup><sup class="cite-n">60</sup><sup class="cite-n">61</sup>、摩根士丹利下调锂业双龙头评级<sup class="cite-n">29</sup>，对相关板块情绪形成压制。整体结论：<strong>中性偏谨慎</strong>，国内流动性支撑与海外科技股扰动并存，需区分&quot;已落地利好&quot;与&quot;新增不确定性&quot;。</p>
+<h2 class='md-h2'>二、值得关注的板块（2-4 个）</h2>
+<h3 class='md-h3'>半导体/AI算力</h3>
+<ul>
+<li>新闻依据：<sup class="cite-n">21</sup><sup class="cite-n">24</sup><sup class="cite-n">25</sup><sup class="cite-n">26</sup><sup class="cite-n">28</sup><sup class="cite-n">30</sup><sup class="cite-n">31</sup><sup class="cite-n">32</sup><sup class="cite-n">127</sup><sup class="cite-n">131</sup></li>
+</ul>
+<ul>
+<li>逻辑链：博通CFO给出第一季度半导体收入约301亿美元、基础设施软件收入约86亿美元指引<sup class="cite-n">25</sup><sup class="cite-n">26</sup>，并预计2027财年AI相关收入达1250亿美元<sup class="cite-n">30</sup>、向四家前沿客户大批量出货XPU<sup class="cite-n">32</sup>，CEO称前沿模型客户AI需求继续超过供应能力<sup class="cite-n">28</sup>——这一系列指引通过&quot;AI资本开支景气度&quot;机制，可能对A股半导体设备、算力产业链形成情绪映射；同时美股半导体、加密货币概念股走强、美光科技涨超11%<sup class="cite-n">131</sup>，外围半导体情绪偏暖。但需注意英伟达同期披露内控重大缺陷<sup class="cite-n">60</sup><sup class="cite-n">61</sup>、多项监管调查<sup class="cite-n">50</sup>、新云服务商融资延迟<sup class="cite-n">53</sup><sup class="cite-n">54</sup>，构成对算力链的负面扰动，两股力量方向相反。</li>
+</ul>
+<ul>
+<li>（置信度:中）</li>
+</ul>
+<h3 class='md-h3'>锂电/锂矿</h3>
+<ul>
+<li>新闻依据：<sup class="cite-n">29</sup><sup class="cite-n">113</sup></li>
+</ul>
+<ul>
+<li>逻辑链：摩根士丹利将赣锋锂业A股、天齐锂业A股评级双双下调至平配<sup class="cite-n">29</sup>，通过&quot;卖方评级下调→机构持仓预期修正&quot;机制，可能对锂矿板块情绪形成压制；对冲因素是中印尼合建电动汽车电池工厂投产<sup class="cite-n">113</sup>，通过&quot;海外产能落地→电池材料需求预期&quot;机制对锂电产业链形成一定正向支撑。两条新闻方向相反，且评级下调为单源待核实。</li>
+</ul>
+<ul>
+<li>（置信度:低）</li>
+</ul>
+<h3 class='md-h3'>基建/重大工程</h3>
+<ul>
+<li>新闻依据：<sup class="cite-n">0</sup><sup class="cite-n">117</sup></li>
+</ul>
+<ul>
+<li>逻辑链：雅下水电、川藏铁路等重大工程建设有序推进，三峡水运新通道主体工程、广州新机场开工，各路资金围绕稳增长扩投资发力<sup class="cite-n">0</sup>，通过&quot;重大项目实物工作量→基建产业链订单预期&quot;机制，可能对建筑、工程机械、建材等板块形成中期关注线索；尼泊尔推介约250亿美元基础设施项目<sup class="cite-n">117</sup>为海外基建需求提供旁证，但属境外项目、与A股直接关联度有限。</li>
+</ul>
+<ul>
+<li>（置信度:中）</li>
+</ul>
+<h3 class='md-h3'>保险/银行（再融资落地）</h3>
+<ul>
+<li>新闻依据：<sup class="cite-n">22</sup><sup class="cite-n">23</sup></li>
+</ul>
+<ul>
+<li>逻辑链：中国人保<sup class="cite-n">22</sup>、农业银行<sup class="cite-n">23</sup>向特定对象发行A股股票均获证监会同意注册批复，通过&quot;再融资落地→资本补充预期兑现&quot;机制，属于事件性进展；需注意定增本身涉及股本扩张，对每股指标的影响方向需结合发行规模判断，新闻未披露规模细节。</li>
+</ul>
+<ul>
+<li>（置信度:中）</li>
+</ul>
+<h2 class='md-h2'>三、新闻涉及的个股（仅列新闻中出现过的）</h2>
+<table class="md-table">
+<tr>
+<th>个股</th>
+<th>新闻要点</th>
+<th>关联点与不确定性</th>
+<th>置信度</th>
+</tr>
+<tr>
+<td>英伟达</td>
+<td>补交10-Q<sup class="cite-n">63</sup>；披露内控重大缺陷<sup class="cite-n">60</sup><sup class="cite-n">61</sup>、披露控制程序未有效运行<sup class="cite-n">61</sup>；SEC/司法部/商务部及多州监管调查<sup class="cite-n">50</sup>；H200进口美国征25%关税且无法转嫁<sup class="cite-n">40</sup>；新云服务商融资延迟<sup class="cite-n">53</sup><sup class="cite-n">54</sup>；黄仁勋年薪降至1美元、放弃1.89亿美元未归属股权<sup class="cite-n">38</sup><sup class="cite-n">64</sup><sup class="cite-n">68</sup>；盘后先跌超7%后一度涨超3%<sup class="cite-n">69</sup><sup class="cite-n">62</sup><sup class="cite-n">121</sup></td>
+<td>内控与监管调查属重大不确定性，但白宫表示无证据表明黄仁勋违反法律<sup class="cite-n">55</sup>；股价盘后剧烈震荡显示多空分歧大，新闻未提供估值与持仓数据</td>
+<td>中</td>
+</tr>
+<tr>
+<td>博通</td>
+<td>Q1半导体收入约301亿美元、软件收入约86亿美元、毛利率约71%、资本支出14亿美元<sup class="cite-n">24</sup><sup class="cite-n">25</sup><sup class="cite-n">26</sup><sup class="cite-n">127</sup>；2027财年AI收入达1250亿美元<sup class="cite-n">30</sup>；与五大前沿模型商制定2029年后XPU路线图<sup class="cite-n">31</sup></td>
+<td>指引积极，但均为公司单方展望，兑现节奏不确定；为单源待核实</td>
+<td>中</td>
+</tr>
+<tr>
+<td>赣锋锂业</td>
+<td>摩根士丹利下调A股评级至平配，目标价35.50元<sup class="cite-n">29</sup></td>
+<td>评级下调为单源待核实，且目标价与当前价格关系未知</td>
+<td>低</td>
+</tr>
+<tr>
+<td>天齐锂业</td>
+<td>摩根士丹利下调A股评级至平配，目标价34.20元<sup class="cite-n">29</sup></td>
+<td>同上</td>
+<td>低</td>
+</tr>
+<tr>
+<td>中国人保</td>
+<td>向特定对象发行A股获证监会同意注册批复<sup class="cite-n">22</sup></td>
+<td>再融资落地，发行规模、价格未在新闻中披露</td>
+<td>中</td>
+</tr>
+<tr>
+<td>农业银行</td>
+<td>向特定对象发行A股获证监会同意注册批复<sup class="cite-n">23</sup></td>
+<td>同上</td>
+<td>中</td>
+</tr>
+<tr>
+<td>ST豆神</td>
+<td>全资孙公司签订3.09亿元算力服务合同，期限60个月<sup class="cite-n">73</sup><sup class="cite-n">82</sup></td>
+<td>合同金额相对公司体量影响未知；ST标的波动风险高</td>
+<td>低</td>
+</tr>
+<tr>
+<td>美光科技</td>
+<td>美股半导体、加密货币概念股走强，美光科技涨超11%<sup class="cite-n">131</sup></td>
+<td>仅为外围情绪参照，与A股无直接传导链</td>
+<td>低</td>
+</tr>
+<tr>
+<td>小鹏</td>
+<td>副总裁回应BIS新规：两代图灵芯片均获CCATS认证，供应链正常<sup class="cite-n">156</sup></td>
+<td>公司单方回应，为单源待核实</td>
+<td>低</td>
+</tr>
+<tr>
+<td>京东/网易/阿里巴巴</td>
+<td>中概股美股盘前涨跌不一，京东涨超1%<sup class="cite-n">151</sup></td>
+<td>仅为盘前情绪快照，参考意义有限</td>
+<td>低</td>
+</tr>
+</table>
+<h2 class='md-h2'>四、风险提示</h2>
+<ol>
+<li><strong>新闻动向≠股价表现，已被消化的利好可能导致&quot;利好出尽&quot;</strong>：如中国人保、农业银行再融资获批<sup class="cite-n">22</sup><sup class="cite-n">23</sup>属流程性事件，博通积极指引<sup class="cite-n">30</sup>亦可能已部分反映，需警惕预期兑现后的反向波动。</li>
+</ol>
+<ol>
+<li><strong>海外科技股扰动传导风险</strong>：英伟达披露内控重大缺陷<sup class="cite-n">60</sup><sup class="cite-n">61</sup>、遭多部门监管调查<sup class="cite-n">50</sup>、H200关税无法转嫁<sup class="cite-n">40</sup>，若后续发酵，可能通过情绪与产业链联动影响A股半导体、算力板块；且英伟达盘后先跌超7%后反弹<sup class="cite-n">69</sup><sup class="cite-n">62</sup>，波动剧烈，方向未明。</li>
+</ol>
+<ol>
+<li><strong>单源待核实信息占比高</strong>：本报告引用的英伟达系列披露、博通指引、摩根士丹利评级下调<sup class="cite-n">29</sup>等多为unve单源，交叉验证不足，解读可能存在偏差。</li>
+</ol>
+<ol>
+<li><strong>宏观方向存在分歧</strong>：美联储已加息25个基点<sup class="cite-n">111</sup>，但特朗普持续呼吁降息<sup class="cite-n">9</sup><sup class="cite-n">10</sup>，且CME数据显示明年1月加息概率73.5%<sup class="cite-n">2</sup>，海外利率路径不确定性对全球风险资产估值构成扰动。</li>
+</ol>
+<ol>
+<li><strong>本报告无历史价格与估值数据</strong>，无法判断相关板块当前位置，所列板块与个股仅为新闻逻辑梳理，不构成任何买卖依据。</li>
+</ol>
+<hr>
+<p><em>本报告由 AI 自动生成，仅供参考，不构成任何投资建议。所有判断基于文中列出新闻，新闻解读可能存在偏差。市场有风险，投资需谨慎。</em></p></div>
+  </section>
+
+  <section class="block" id="picks">
+  <h2>候选观察清单<span class="h2-count">今日 0 条</span></h2>
+  
+  <p class="pick-note">盘前 08:10 那批是<b>推荐</b>：每条都写明推荐的三件事
+  （新闻依据 → 传导机制 → 预期差），并给出<b>关注区间</b>与<b>触发条件</b>；
+  收盘后那批是当日复盘记录。每条都带<b>推翻条件</b>与新闻依据，其后续表现按
+  T+1/T+3/T+5 原样回填，<b>含跑输的</b>（超额同时给沪深300 与中证1000）。
+  <b>不是买入指令</b>，决策权归您本人。</p>
+  <p class="pick-empty">今天没有产出推荐（休市日不产出；盘前 08:10 那轮记入「今日潜力个股（推荐）」，基准为昨收；收盘后那轮记入当日候选，基准为当日收盘价）。最近一批推荐是 2026-12-09，已过去 1 天。以下是跟踪中候选的表现。</p>
+  <p class="pick-stats">T+1 均超额 +2.93%（相对沪深300） / +0.61%（相对中证1000）· 中位 +1.06% · 39/62 跑赢 · 样本 62 条　T+3 均超额 +0.88%（相对沪深300） / -0.78%（相对中证1000）· 中位 -1.78% · 24/46 跑赢 · 样本 46 条　T+5 均超额 +2.26%（相对沪深300） / -2.06%（相对中证1000）· 中位 +0.40% · 20/31 跑赢 · 样本 31 条</p>
+  <p class="pick-stats pick-inval-warn">⚠️ 已复核 139 档中有 0 档逻辑破产（价格仍跑赢 0 档）—— 这类"蒙对"不计入判断能力（口径：本版块展示窗口内的往期回填）</p>
+  <p class="pick-note">超额同时给沪深300 与中证1000：候选偏中小盘，只用沪深300 会高估水平</p>
+  <details class="fold">
+  <summary>
+    <h3>往期候选回填<span class="h2-count">87 条</span></h3>
+    <span class="fold-hint"><span class="fold-label"></span><span class="fold-arrow"></span></span>
+  </summary>
+  <div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>紫金龙净</b>
+    <span class="pick-base">基准 16.69</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告海外矿卡订单取消或交付延期，或无人驾驶矿卡测试项目终止，则海外拓展逻辑证伪。</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>福龙马</b>
+    <span class="pick-base">基准 12.53</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告无人环卫产品销售退回或规模化应用计划搁置，或山东具身智能政策无后续配套落地，则商业化推进逻辑失效。</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>甬金股份</b>
+    <span class="pick-base">基准 19.97</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告中源钛业项目减产、或四川攀金一期投产时间推迟至2027年以后，则产能扩张逻辑失效。</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>沃格光电</b>
+    <span class="pick-base">基准 49.71</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告成都沃格产线试生产未通过验证、量产导入时间推迟，则产线进度逻辑证伪。</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>半导体/晶圆代工</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 2172.12</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若TrendForce后续下修2027年晶圆代工产值增速预期至个位数，或台积电等主要代工厂公开表示不调涨价格，则量价齐升逻辑失效。</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>迈信林</b>
+    <span class="pick-base">基准 25.18</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告称回购提议未获董事会通过或回购规模大幅低于预期，或开盘后放量跌破24.0</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>天顺风能</b>
+    <span class="pick-base">基准 5.6</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告澄清该订单金额或生效条件存在重大不确定性，或开盘后放量跌破5.3</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>利欧股份</b>
+    <span class="pick-base">基准 4.64</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告回购方案调整或终止，或开盘后放量跌破4.4</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-09 · <b>保龄宝</b>
+    <span class="pick-base">基准 10.08</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告股份转让协议终止或控制权变更未获批准，或开盘后放量跌破9.8</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>联赢激光</b>
+    <span class="pick-base">基准 20.14</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告或定期报告显示合同负债/在手订单环比下降，或产能利用率表述被否认</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>福元医药</b>
+    <span class="pick-base">基准 14.81</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该品种未实际投产销售，或国家药监局撤回该注册证书</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>恒为科技</b>
+    <span class="pick-base">基准 22.32</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告超节点业务客户验证失败或项目终止</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>航天军工</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 —</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若板块成交额连续两日萎缩且指数跌破今日涨幅，或航展相关事件无后续订单披露</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>变压器</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 —</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若海关总署后续公布的变压器出口月度数据同比转负，或中电联修正该出口统计</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>新莱福</b>
+    <span class="pick-base">基准 49.43</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+5.10%</b><span class="pick-alpha">超额 沪深300 +4.61%</span><span class="pick-alpha">中证1000 +1.84%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告交易被证监会终止注册或方案再次调整并被认定为重大调整，或开盘后跌破47.5元且成交额萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>天顺风能</b>
+    <span class="pick-base">基准 5.09</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+10.02%</b><span class="pick-alpha">超额 沪深300 +9.53%</span><span class="pick-alpha">中证1000 +6.76%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后跌破4.85元且全天成交额明显低于昨日，或公司公告澄清订单金额与交付节奏存在重大不确定性</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-08 · <b>亿道信息</b>
+    <span class="pick-base">基准 36.28</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+4.71%</b><span class="pick-alpha">超额 沪深300 +4.22%</span><span class="pick-alpha">中证1000 +1.45%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告收到证监会不予注册决定或交易对方变更方案，或开盘后跌破34.5元且成交额萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>福田汽车</b>
+    <span class="pick-base">基准 2.21</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+2.71%</b><span class="pick-alpha">超额 沪深300 +2.22%</span><span class="pick-alpha">中证1000 -0.55%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告11月产销数据更正，或12月新能源销量同比增速转负</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>奥翔药业</b>
+    <span class="pick-base">基准 6.32</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+3.64%</b><span class="pick-alpha">超额 沪深300 +3.15%</span><span class="pick-alpha">中证1000 +0.38%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该产品因专利纠纷被暂停销售，或国家药监局撤销该注册证书</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>天士力</b>
+    <span class="pick-base">基准 14.7</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+1.09%</b><span class="pick-alpha">超额 沪深300 +0.60%</span><span class="pick-alpha">中证1000 -2.17%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该药品上市许可持有人变更、注册证书被撤销，或后续公告披露该品种未进入生产销售阶段</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>航运</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 1463.5</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+2.25%</b><span class="pick-alpha">超额 沪深300 +1.76%</span><span class="pick-alpha">中证1000 -1.01%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若下一期SCFIS欧线指数环比转跌，或上海航运交易所数据显示运价连续两期回落</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>房地产</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 1625.65</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若后续公布的百强房企月度销售同比降幅重新扩大，或地产板块成交额连续两日萎缩</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>迈威生物</b>
+    <span class="pick-base">基准 20.45</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+5.92%</b><span class="pick-alpha">超额 沪深300 +5.72%</span><span class="pick-alpha">中证1000 +4.19%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续披露期中分析数据未达统计学显著或注册沟通遇阻，或全天缩量且股价跌破20.0</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>能科科技</b>
+    <span class="pick-base">基准 34.28</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-0.47%</b><span class="pick-alpha">超额 沪深300 -0.67%</span><span class="pick-alpha">中证1000 -2.20%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告回购方案终止或贷款承诺函失效，或全天缩量且股价跌破33.0</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>天海电子</b>
+    <span class="pick-base">基准 25.17</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+2.94%</b><span class="pick-alpha">超额 沪深300 +2.74%</span><span class="pick-alpha">中证1000 +1.21%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告增持计划终止或高管未在承诺期内实施增持，或全天缩量且股价跌破24.5</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>众生药业</b>
+    <span class="pick-base">基准 22.67</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+0.49%</b><span class="pick-alpha">超额 沪深300 +0.29%</span><span class="pick-alpha">中证1000 -1.24%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该适应症临床方案调整或入组进度延后，或全天成交额明显低于昨日同期且股价跌破22.0</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-07 · <b>亚虹医药</b>
+    <span class="pick-base">基准 9.84</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+2.44%</b><span class="pick-alpha">超额 沪深300 +2.24%</span><span class="pick-alpha">中证1000 +0.71%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该授权协议终止或合作方退回权益，或全天缩量且股价跌破9.5</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>胜科纳米</b>
+    <span class="pick-base">基准 32.41</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-1.20%</b><span class="pick-alpha">超额 沪深300 -1.40%</span><span class="pick-alpha">中证1000 -2.93%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告或定期报告显示订单/收入未增长，或半导体检测板块成交额连续两日萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>聚灿光电</b>
+    <span class="pick-base">基准 7.26</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+3.86%</b><span class="pick-alpha">超额 沪深300 +3.66%</span><span class="pick-alpha">中证1000 +2.13%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告澄清上述产品未实现量产交付，或车载芯片营收占比未在定期报告中体现</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>玲珑轮胎</b>
+    <span class="pick-base">基准 9.97</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+2.51%</b><span class="pick-alpha">超额 沪深300 +2.31%</span><span class="pick-alpha">中证1000 +0.78%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告显示综合产能利用率回落至80%以下，或塞尔维亚项目进度低于预期</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>半导体检测</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 —</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若半导体检测相关个股连续两日集体下跌且成交额萎缩，或板块内公司公告否认相关业务进展</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>春晖智控</b>
+    <span class="pick-base">基准 29.11</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-14.12%</b><span class="pick-alpha">超额 沪深300 -12.79%</span><span class="pick-alpha">中证1000 -10.23%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-16.11%</b><span class="pick-alpha">超额 沪深300 -14.97%</span><span class="pick-alpha">中证1000 -13.88%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告重组实施存在实质性障碍或盘中跌破 27.5 且量能持续萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>四通股份</b>
+    <span class="pick-base">基准 11.69</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+10.01%</b><span class="pick-alpha">超额 沪深300 +11.34%</span><span class="pick-alpha">中证1000 +13.90%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+21.56%</b><span class="pick-alpha">超额 沪深300 +22.70%</span><span class="pick-alpha">中证1000 +23.79%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告终止筹划重大资产重组，或盘中跌破 11.0 且量能萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>先导智能</b>
+    <span class="pick-base">基准 28.29</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-5.05%</b><span class="pick-alpha">超额 沪深300 -3.72%</span><span class="pick-alpha">中证1000 -1.16%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-1.91%</b><span class="pick-alpha">超额 沪深300 -0.77%</span><span class="pick-alpha">中证1000 +0.32%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若储能概念指数当日转跌且该股跌破 27.5 并放量下行</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-04 · <b>兆驰股份</b>
+    <span class="pick-base">基准 6.81</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-4.11%</b><span class="pick-alpha">超额 沪深300 -2.78%</span><span class="pick-alpha">中证1000 -0.22%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-1.62%</b><span class="pick-alpha">超额 沪深300 -0.48%</span><span class="pick-alpha">中证1000 +0.61%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若盘中跌破 6.5 且 Mini LED 板块整体翻绿、成交额萎缩至昨日同期一半以下</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>金钼股份</b>
+    <span class="pick-base">基准 16.22</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-4.32%</b><span class="pick-alpha">超额 沪深300 -2.99%</span><span class="pick-alpha">中证1000 -0.43%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+0.37%</b><span class="pick-alpha">超额 沪深300 +1.51%</span><span class="pick-alpha">中证1000 +2.60%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该收购未能签署正式产权交易合同、交易被终止，或标的矿筹建进度公告延期</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>润贝航科</b>
+    <span class="pick-base">基准 25.59</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-3.48%</b><span class="pick-alpha">超额 沪深300 -2.15%</span><span class="pick-alpha">中证1000 +0.41%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-0.16%</b><span class="pick-alpha">超额 沪深300 +0.98%</span><span class="pick-alpha">中证1000 +2.07%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告AI航检眼镜未获任何新增订单、或该产品停止推广</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>明阳电气</b>
+    <span class="pick-base">基准 37.03</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-1.43%</b><span class="pick-alpha">超额 沪深300 -0.10%</span><span class="pick-alpha">中证1000 +2.46%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-2.13%</b><span class="pick-alpha">超额 沪深300 -0.99%</span><span class="pick-alpha">中证1000 +0.10%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司在后续互动平台或公告中澄清数据中心相关订单收入占比极小、或该项目未形成实际收入</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>网络安全</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 4370.43</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若后续两个交易日网络安全板块成交额连续萎缩且板块指数跌破今日涨幅，或相关公司公告澄清无后量子密码相关业务布局</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>有色金属</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 21427.12</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若铜、钼现货价格连续两周下跌且金钼股份公告收购终止或标的矿采矿权出现权属纠纷</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>绝味食品</b>
+    <span class="pick-base">基准 10.0</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-5.20%</b><span class="pick-alpha">超额 沪深300 -3.48%</span><span class="pick-alpha">中证1000 -1.83%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-0.50%</b><span class="pick-alpha">超额 沪深300 +1.03%</span><span class="pick-alpha">中证1000 +1.20%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告或交易所问询显示收购标的估值大幅高于其净资产、或复牌后跌破9.5元且成交萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>科大讯飞</b>
+    <span class="pick-base">基准 36.54</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-0.41%</b><span class="pick-alpha">超额 沪深300 +1.31%</span><span class="pick-alpha">中证1000 +2.96%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+0.11%</b><span class="pick-alpha">超额 沪深300 +1.64%</span><span class="pick-alpha">中证1000 +1.81%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若教育板块整体高开低走、公司股价回落至35.0元下方且成交萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>江南化工</b>
+    <span class="pick-base">基准 6.16</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+21.10%</b><span class="pick-alpha">超额 沪深300 +22.82%</span><span class="pick-alpha">中证1000 +24.47%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+0.32%</b><span class="pick-alpha">超额 沪深300 +1.85%</span><span class="pick-alpha">中证1000 +2.02%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告澄清暂无资产注入计划，或盘中回落跌破5.95元</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>有研硅</b>
+    <span class="pick-base">基准 35.58</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-3.71%</b><span class="pick-alpha">超额 沪深300 -1.99%</span><span class="pick-alpha">中证1000 -0.34%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+2.30%</b><span class="pick-alpha">超额 沪深300 +3.83%</span><span class="pick-alpha">中证1000 +4.00%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告重组被交易所问询中止，或盘中跌破34.0元且量能萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-03 · <b>德方纳米</b>
+    <span class="pick-base">基准 31.48</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-5.34%</b><span class="pick-alpha">超额 沪深300 -3.62%</span><span class="pick-alpha">中证1000 -1.97%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-3.37%</b><span class="pick-alpha">超额 沪深300 -1.84%</span><span class="pick-alpha">中证1000 -1.67%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告收到证监会不予注册决定，或盘中跌破30.0元且成交额低于昨日同期</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>超声电子</b>
+    <span class="pick-base">基准 24.15</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-16.89%</b><span class="pick-alpha">超额 沪深300 -15.17%</span><span class="pick-alpha">中证1000 -13.52%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-17.60%</b><span class="pick-alpha">超额 沪深300 -16.07%</span><span class="pick-alpha">中证1000 -15.90%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告或互动回复改口称覆铜板订单下滑、产能利用率下降，或板块成交额连续两日萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>泰凌微</b>
+    <span class="pick-base">基准 28.55</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-4.59%</b><span class="pick-alpha">超额 沪深300 -2.87%</span><span class="pick-alpha">中证1000 -1.22%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-0.49%</b><span class="pick-alpha">超额 沪深300 +1.04%</span><span class="pick-alpha">中证1000 +1.21%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司定期报告或后续公告显示端侧AI芯片收入未增长，或公司澄清放量出货表述不实</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>信捷电气</b>
+    <span class="pick-base">基准 40.53</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-2.39%</b><span class="pick-alpha">超额 沪深300 -0.67%</span><span class="pick-alpha">中证1000 +0.98%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-2.17%</b><span class="pick-alpha">超额 沪深300 -0.64%</span><span class="pick-alpha">中证1000 -0.47%</span><span class="pick-lag">12-08补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司在后续说明会或公告中称该项目验收延期、未通过验收，或明确不会推出机器人整机</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>算力芯片</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 —</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若次日算力芯片板块成交额较当日明显萎缩且无新增催化，或龙头股集体回落</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>特种化工</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 —</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若后续公告显示集团组建不涉及任何A股上市公司资产整合，或板块成交额连续两日萎缩</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>长安汽车</b>
+    <span class="pick-base">基准 6.44</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-1.24%</b><span class="pick-alpha">超额 沪深300 -1.09%</span><span class="pick-alpha">中证1000 -2.63%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-2.33%</b><span class="pick-alpha">超额 沪深300 -0.46%</span><span class="pick-alpha">中证1000 -0.31%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-0.47%</b><span class="pick-alpha">超额 沪深300 +1.21%</span><span class="pick-alpha">中证1000 -0.14%</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司随后公告11月销量数据需更正，或当日汽车整车板块指数跌逾1%且该股跌破6.3</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>紫金矿业</b>
+    <span class="pick-base">基准 24.75</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-1.98%</b><span class="pick-alpha">超额 沪深300 -1.83%</span><span class="pick-alpha">中证1000 -3.37%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-2.83%</b><span class="pick-alpha">超额 沪深300 -0.96%</span><span class="pick-alpha">中证1000 -0.81%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+0.40%</b><span class="pick-alpha">超额 沪深300 +2.08%</span><span class="pick-alpha">中证1000 +0.73%</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若纽约期金日内跌幅扩大至1%以上并带动有色板块走弱，或公司公告回购进展显示本期未实际增持</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-02 · <b>瑞丰高材</b>
+    <span class="pick-base">基准 16.25</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+1.42%</b><span class="pick-alpha">超额 沪深300 +1.57%</span><span class="pick-alpha">中证1000 +0.03%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-11.69%</b><span class="pick-alpha">超额 沪深300 -9.82%</span><span class="pick-alpha">中证1000 -9.67%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-14.46%</b><span class="pick-alpha">超额 沪深300 -12.78%</span><span class="pick-alpha">中证1000 -14.13%</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该项目尚处备案前期或达产时间推迟，或电子布/树脂板块当日整体走弱且该股跌破15.5</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>奥来德</b>
+    <span class="pick-base">基准 37.3</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+3.89%</b><span class="pick-alpha">超额 沪深300 +4.04%</span><span class="pick-alpha">中证1000 +2.50%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-6.51%</b><span class="pick-alpha">超额 沪深300 -4.64%</span><span class="pick-alpha">中证1000 -4.49%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-8.61%</b><span class="pick-alpha">超额 沪深300 -6.93%</span><span class="pick-alpha">中证1000 -8.28%</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告或投资者关系记录显示电子皮肤采购合同被取消、或国际头部客户送样未通过验证</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>天赐材料</b>
+    <span class="pick-base">基准 25.08</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+0.00%</b><span class="pick-alpha">超额 沪深300 +0.15%</span><span class="pick-alpha">中证1000 -1.39%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-4.82%</b><span class="pick-alpha">超额 沪深300 -2.95%</span><span class="pick-alpha">中证1000 -2.80%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-3.63%</b><span class="pick-alpha">超额 沪深300 -1.95%</span><span class="pick-alpha">中证1000 -3.30%</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告披露该框架协议未转化为实际订单、或双方合作终止</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>北汽蓝谷</b>
+    <span class="pick-base">基准 3.91</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+0.00%</b><span class="pick-alpha">超额 沪深300 +0.15%</span><span class="pick-alpha">中证1000 -1.39%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-4.09%</b><span class="pick-alpha">超额 沪深300 -2.22%</span><span class="pick-alpha">中证1000 -2.07%</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-0.77%</b><span class="pick-alpha">超额 沪深300 +0.91%</span><span class="pick-alpha">中证1000 -0.44%</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续披露的12月产销快报销量同比转负，或公告更正11月销量数据</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>稀土永磁</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 2990.61</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若次日稀土永磁板块转为领跌、或板块内涨停个股次日集体大幅回落</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>智能机器人</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 8619.85</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+1.66%</b><span class="pick-alpha">超额 沪深300 +1.81%</span><span class="pick-alpha">中证1000 +0.27%</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若后续无新增机器人产业链融资或订单公告，且板块成交额连续两日萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>道氏技术</b>
+    <span class="pick-base">基准 12.54</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+0.56%</b><span class="pick-alpha">超额 沪深300 +1.49%</span><span class="pick-alpha">中证1000 +0.29%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-3.59%</b><span class="pick-alpha">超额 沪深300 -0.95%</span><span class="pick-alpha">中证1000 -0.48%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+0.56%</b><span class="pick-alpha">超额 沪深300 +3.00%</span><span class="pick-alpha">中证1000 +2.00%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若前驱体现货报价回落或该股开盘后跌破12.2且量能明显萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>厦钨新能</b>
+    <span class="pick-base">基准 34.63</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+1.07%</b><span class="pick-alpha">超额 沪深300 +2.00%</span><span class="pick-alpha">中证1000 +0.80%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-2.48%</b><span class="pick-alpha">超额 沪深300 +0.16%</span><span class="pick-alpha">中证1000 +0.63%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-2.66%</b><span class="pick-alpha">超额 沪深300 -0.22%</span><span class="pick-alpha">中证1000 -1.22%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若盘中三元前驱体现货报价回落至8.1万元/吨以下，或该股开盘冲高后半小时内跌破33.0且量能萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>光华科技</b>
+    <span class="pick-base">基准 19.55</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+0.92%</b><span class="pick-alpha">超额 沪深300 +1.85%</span><span class="pick-alpha">中证1000 +0.65%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-7.42%</b><span class="pick-alpha">超额 沪深300 -4.78%</span><span class="pick-alpha">中证1000 -4.31%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-7.98%</b><span class="pick-alpha">超额 沪深300 -5.54%</span><span class="pick-alpha">中证1000 -6.54%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司或行业披露前驱体报价回落，或该股开盘后跌破19.0且板块整体转弱</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>中材节能</b>
+    <span class="pick-base">基准 5.31</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+0.94%</b><span class="pick-alpha">超额 沪深300 +1.87%</span><span class="pick-alpha">中证1000 +0.67%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-0.94%</b><span class="pick-alpha">超额 沪深300 +1.70%</span><span class="pick-alpha">中证1000 +2.17%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-0.94%</b><span class="pick-alpha">超额 沪深300 +1.50%</span><span class="pick-alpha">中证1000 +0.50%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告控制权变更终止，或该股开盘后跌破5.15且量能萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-12-01 · <b>东阳光</b>
+    <span class="pick-base">基准 21.7</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+1.06%</b><span class="pick-alpha">超额 沪深300 +1.99%</span><span class="pick-alpha">中证1000 +0.79%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-1.71%</b><span class="pick-alpha">超额 沪深300 +0.93%</span><span class="pick-alpha">中证1000 +1.40%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-0.92%</b><span class="pick-alpha">超额 沪深300 +1.52%</span><span class="pick-alpha">中证1000 +0.52%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告终止或中止发行股份购买资产事项，或该股开盘后跌破21.0且量能萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>福元医药</b>
+    <span class="pick-base">基准 14.65</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-1.16%</b><span class="pick-alpha">超额 沪深300 -0.23%</span><span class="pick-alpha">中证1000 -1.43%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-1.84%</b><span class="pick-alpha">超额 沪深300 +0.80%</span><span class="pick-alpha">中证1000 +1.27%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+1.09%</b><span class="pick-alpha">超额 沪深300 +3.53%</span><span class="pick-alpha">中证1000 +2.53%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告或国家药监局后续披露该药品注册证书被撤销/撤回，或公司公告该产品未实现上市销售</p>
+  <p class="pick-inval-check muted">推翻条件：未触发</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>江苏有线</b>
+    <span class="pick-base">基准 3.1</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-2.26%</b><span class="pick-alpha">超额 沪深300 -1.33%</span><span class="pick-alpha">中证1000 -2.53%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-4.84%</b><span class="pick-alpha">超额 沪深300 -2.20%</span><span class="pick-alpha">中证1000 -1.73%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-4.19%</b><span class="pick-alpha">超额 沪深300 -1.75%</span><span class="pick-alpha">中证1000 -2.75%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司在后续定期报告或互动平台披露算力相关收入为零或大幅低于机柜规模隐含水平</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>劲拓股份</b>
+    <span class="pick-base">基准 21.8</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+2.98%</b><span class="pick-alpha">超额 沪深300 +3.91%</span><span class="pick-alpha">中证1000 +2.71%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-4.59%</b><span class="pick-alpha">超额 沪深300 -1.95%</span><span class="pick-alpha">中证1000 -1.48%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-5.92%</b><span class="pick-alpha">超额 沪深300 -3.48%</span><span class="pick-alpha">中证1000 -4.48%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告或互动平台确认该第五代设备尚未取得客户订单或未形成销售收入</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>九洲药业</b>
+    <span class="pick-base">基准 15.9</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-1.45%</b><span class="pick-alpha">超额 沪深300 -0.52%</span><span class="pick-alpha">中证1000 -1.72%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-3.71%</b><span class="pick-alpha">超额 沪深300 -1.07%</span><span class="pick-alpha">中证1000 -0.60%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+0.44%</b><span class="pick-alpha">超额 沪深300 +2.88%</span><span class="pick-alpha">中证1000 +1.88%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该项目提前达到预定可使用状态或恢复原2026年底投产计划</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>PCB</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 3239.81</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若后续交易日PCB板块成交额连续两日萎缩且涨停个股次日普遍回落收跌</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>联合光电</b>
+    <span class="pick-base">基准 13.72</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+0.51%</b><span class="pick-alpha">超额 沪深300 +0.19%</span><span class="pick-alpha">中证1000 -4.48%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-5.98%</b><span class="pick-alpha">超额 沪深300 -4.57%</span><span class="pick-alpha">中证1000 -7.44%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-5.61%</b><span class="pick-alpha">超额 沪深300 -4.40%</span><span class="pick-alpha">中证1000 -8.82%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告收到证监会不予注册决定，或重组标的资产财务数据被要求补充披露导致进程延后</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>湘财股份</b>
+    <span class="pick-base">基准 7.15</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-1.54%</b><span class="pick-alpha">超额 沪深300 -1.86%</span><span class="pick-alpha">中证1000 -6.53%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-2.52%</b><span class="pick-alpha">超额 沪深300 -1.11%</span><span class="pick-alpha">中证1000 -3.98%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-3.22%</b><span class="pick-alpha">超额 沪深300 -2.01%</span><span class="pick-alpha">中证1000 -6.43%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后跌破6.8且全天成交额明显低于上一交易日，或公司公告披露吸并终止后存在其他重大未决诉讼/监管事项</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>振华股份</b>
+    <span class="pick-base">基准 18.82</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+19.98%</b><span class="pick-alpha">超额 沪深300 +19.66%</span><span class="pick-alpha">中证1000 +14.99%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+10.68%</b><span class="pick-alpha">超额 沪深300 +12.09%</span><span class="pick-alpha">中证1000 +9.22%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+8.13%</b><span class="pick-alpha">超额 沪深300 +9.34%</span><span class="pick-alpha">中证1000 +4.92%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告终止回购计划，或连续三个交易日成交额萎缩且股价跌破17.5</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-30 · <b>大智慧</b>
+    <span class="pick-base">基准 7.56</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-3.70%</b><span class="pick-alpha">超额 沪深300 -4.02%</span><span class="pick-alpha">中证1000 -8.69%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-5.82%</b><span class="pick-alpha">超额 沪深300 -4.41%</span><span class="pick-alpha">中证1000 -7.28%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-5.03%</b><span class="pick-alpha">超额 沪深300 -3.82%</span><span class="pick-alpha">中证1000 -8.24%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后跌破7.0且全天成交额明显低于上一交易日，或公司公告因吸并终止产生重大费用支出/诉讼</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-27 · <b>迦南科技</b>
+    <span class="pick-base">基准 3.41</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+3.52%</b><span class="pick-alpha">超额 沪深300 +3.20%</span><span class="pick-alpha">中证1000 -1.47%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+0.00%</b><span class="pick-alpha">超额 沪深300 +1.41%</span><span class="pick-alpha">中证1000 -1.46%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+2.93%</b><span class="pick-alpha">超额 沪深300 +4.14%</span><span class="pick-alpha">中证1000 -0.28%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告澄清未中标该金额项目，或中标金额显著低于报道口径，则逻辑证伪</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-27 · <b>央企专业化整合/战新产业</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 2051.72</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若后续国资委或相关央企公告显示战新领域整合项目暂停、或已披露的整合方案被终止，则板块逻辑证伪</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-27 · <b>半导体/算力硬件</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 2086.73</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若半导体板块成交额连续两日较今日明显萎缩，或DRAM合约价走跌、美光被下调目标价等负面信号进一步扩散至A股相关公司公告，则板块逻辑证伪</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-27 · <b>欣旺达</b>
+    <span class="pick-base">基准 14.35</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+10.59%</b><span class="pick-alpha">超额 沪深300 +6.09%</span><span class="pick-alpha">中证1000 -2.97%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+5.23%</b><span class="pick-alpha">超额 沪深300 +2.53%</span><span class="pick-alpha">中证1000 -4.50%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+7.80%</b><span class="pick-alpha">超额 沪深300 +4.90%</span><span class="pick-alpha">中证1000 -3.83%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告回购提议未获董事会通过或回购方案终止</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-27 · <b>春晖智控</b>
+    <span class="pick-base">基准 20.02</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+49.25%</b><span class="pick-alpha">超额 沪深300 +44.75%</span><span class="pick-alpha">中证1000 +35.69%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+24.88%</b><span class="pick-alpha">超额 沪深300 +22.18%</span><span class="pick-alpha">中证1000 +15.15%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+21.98%</b><span class="pick-alpha">超额 沪深300 +19.08%</span><span class="pick-alpha">中证1000 +10.35%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告重组审核被否或延期审议，或股价跌破19.0元且成交额萎缩</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-27 · <b>先导智能</b>
+    <span class="pick-base">基准 24.72</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+13.79%</b><span class="pick-alpha">超额 沪深300 +9.29%</span><span class="pick-alpha">中证1000 +0.23%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+8.66%</b><span class="pick-alpha">超额 沪深300 +5.96%</span><span class="pick-alpha">中证1000 -1.07%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+12.26%</b><span class="pick-alpha">超额 沪深300 +9.36%</span><span class="pick-alpha">中证1000 +0.63%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告终止回购授权或连续多日未再实施回购</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>盛达资源</b>
+    <span class="pick-base">基准 23.86</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+9.77%</b><span class="pick-alpha">超额 沪深300 +5.27%</span><span class="pick-alpha">中证1000 -3.79%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+7.54%</b><span class="pick-alpha">超额 沪深300 +4.84%</span><span class="pick-alpha">中证1000 -2.19%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+16.51%</b><span class="pick-alpha">超额 沪深300 +13.61%</span><span class="pick-alpha">中证1000 +4.88%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若白银现货价格连续两日继续下跌且贵金属板块成交额萎缩，或公司公告澄清无重大经营变化</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>新华医疗</b>
+    <span class="pick-base">基准 10.53</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+4.27%</b><span class="pick-alpha">超额 沪深300 -0.23%</span><span class="pick-alpha">中证1000 -9.29%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+3.61%</b><span class="pick-alpha">超额 沪深300 +0.91%</span><span class="pick-alpha">中证1000 -6.12%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+6.46%</b><span class="pick-alpha">超额 沪深300 +3.56%</span><span class="pick-alpha">中证1000 -5.17%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司公告该产品未取得实际销售订单，或注册证被药监部门注销</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>华海药业</b>
+    <span class="pick-base">基准 15.2</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+7.30%</b><span class="pick-alpha">超额 沪深300 +2.80%</span><span class="pick-alpha">中证1000 -6.26%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+6.05%</b><span class="pick-alpha">超额 沪深300 +3.35%</span><span class="pick-alpha">中证1000 -3.68%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+9.54%</b><span class="pick-alpha">超额 沪深300 +6.64%</span><span class="pick-alpha">中证1000 -2.09%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若公司后续公告披露该品种未获得任何美国客户订单或商业化合作，或FDA批准文号被撤销</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>贵金属</b><span class="pick-tag" title="板块指数，不是个股，不能直接买入">板块指数·非个股</span>
+    <span class="pick-base">基准 1807.1</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><span class="pick-pending">T+1 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><span class="pick-pending">T+3 未到期</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><span class="pick-pending">T+5 未到期</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若黄金ETF连续两日净流出且美债实际利率继续上行，或贵金属板块成交额连续两日萎缩</p>
+  <p class="pick-inval-check muted">推翻条件核查：未核查</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>艾为电子</b>
+    <span class="pick-base">基准 49.0</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+30.10%</b><span class="pick-alpha">超额 沪深300 +25.54%</span><span class="pick-alpha">中证1000 +16.74%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+19.02%</b><span class="pick-alpha">超额 沪深300 +16.26%</span><span class="pick-alpha">中证1000 +9.48%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+14.82%</b><span class="pick-alpha">超额 沪深300 +11.85%</span><span class="pick-alpha">中证1000 +3.39%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后跌破47.0且全天成交额低于昨日同期，或公司公告收购交易终止、对价大幅低于预期</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>紫金矿业</b>
+    <span class="pick-base">基准 22.97</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+5.62%</b><span class="pick-alpha">超额 沪深300 +1.06%</span><span class="pick-alpha">中证1000 -7.74%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+4.70%</b><span class="pick-alpha">超额 沪深300 +1.94%</span><span class="pick-alpha">中证1000 -4.84%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+8.18%</b><span class="pick-alpha">超额 沪深300 +5.21%</span><span class="pick-alpha">中证1000 -3.25%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后跌破22.5且全天成交额萎缩，或公司后续公告显示前十大股东中社保组合持股未增反减</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>朗特智能</b>
+    <span class="pick-base">基准 27.74</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+23.11%</b><span class="pick-alpha">超额 沪深300 +18.55%</span><span class="pick-alpha">中证1000 +9.75%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+10.56%</b><span class="pick-alpha">超额 沪深300 +7.80%</span><span class="pick-alpha">中证1000 +1.02%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+18.24%</b><span class="pick-alpha">超额 沪深300 +15.27%</span><span class="pick-alpha">中证1000 +6.81%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后跌破27.0且全天成交额萎缩，或公司公告收购标的业绩承诺大幅低于市场预期</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>冰轮环境</b>
+    <span class="pick-base">基准 18.8</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>+27.55%</b><span class="pick-alpha">超额 沪深300 +22.99%</span><span class="pick-alpha">中证1000 +14.19%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>+18.40%</b><span class="pick-alpha">超额 沪深300 +15.64%</span><span class="pick-alpha">中证1000 +8.86%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>+20.21%</b><span class="pick-alpha">超额 沪深300 +17.24%</span><span class="pick-alpha">中证1000 +8.78%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后持续运行在18.2下方且成交额萎缩，或公司层面出现订单不及预期的公告</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div><div class="pick-row">
+  <div class="pick-row-head">2026-11-26 · <b>冰山冷热</b>
+    <span class="pick-base">基准 14.7</span></div>
+  <div class="pick-tiers"><div class="pick-tier"><span class="pick-tier-k">T+1</span><b>-7.21%</b><span class="pick-alpha">超额 沪深300 -11.77%</span><span class="pick-alpha">中证1000 -20.57%</span><span class="pick-lag">12-02补</span></div><div class="pick-tier"><span class="pick-tier-k">T+3</span><b>-12.18%</b><span class="pick-alpha">超额 沪深300 -14.94%</span><span class="pick-alpha">中证1000 -21.72%</span><span class="pick-lag">12-04补</span></div><div class="pick-tier"><span class="pick-tier-k">T+5</span><b>-21.02%</b><span class="pick-alpha">超额 沪深300 -23.99%</span><span class="pick-alpha">中证1000 -32.45%</span><span class="pick-lag">12-08补</span></div></div>
+  <p class="pick-inval"><b>推翻条件</b>：若开盘后跌破14.0且全天成交额低于昨日同期，或冰雪经济板块整体走弱、龙头股炸板</p>
+  <p class="pick-inval-check muted">推翻条件：无法判断（窗口内无相关信息）</p>
+</div>
+  <p class="pick-note">收益率为<b>未复权</b>口径；区间内若发生除权除息，该档会被低估。
+  每档给两行超额：沪深300 与 中证1000；没有第二个口径的旧记录显示
+  「—」（不计入均值）。「补」表示实际打分日与到期日不同（周末/停牌/限流所致）。</p>
+</details>
+</section>
+  <section class="block" id="quotes">
+    <h2>个股行情一览<span class="h2-count">44 只（沪深 A 股 27 只 / 其它市场 17 只）</span></h2>
+    <div class="table-wrap"><table class="quote-table"><thead><tr><th>个股</th><th>市场</th><th>现价</th><th>涨跌</th></tr></thead><tbody><tr><td class='q-name'>腾亚精工<span class='q-code'>301125</span></td><td class='q-mkt'>深A</td><td class='q-price'>14.81</td><td class='up'>+6.78%</td></tr><tr><td class='q-name'>ST豆神<span class='q-code'>300010</span></td><td class='q-mkt'>深A</td><td class='q-price'>3.40</td><td class='down'>-4.49%</td></tr><tr><td class='q-name'>生物谷<span class='q-code'>920266</span></td><td class='q-mkt'>京A</td><td class='q-price'>5.71</td><td class='down'>-3.06%</td></tr><tr><td class='q-name'>腾远钴业<span class='q-code'>301219</span></td><td class='q-mkt'>深A</td><td class='q-price'>31.57</td><td class='down'>-2.74%</td></tr><tr><td class='q-name'>明阳电路<span class='q-code'>300739</span></td><td class='q-mkt'>深A</td><td class='q-price'>19.99</td><td class='down'>-2.73%</td></tr><tr><td class='q-name'>晓鸣股份<span class='q-code'>300967</span></td><td class='q-mkt'>深A</td><td class='q-price'>13.94</td><td class='down'>-2.11%</td></tr><tr><td class='q-name'>隆利科技<span class='q-code'>300752</span></td><td class='q-mkt'>深A</td><td class='q-price'>10.23</td><td class='down'>-2.11%</td></tr><tr><td class='q-name'>铂科新材<span class='q-code'>300811</span></td><td class='q-mkt'>深A</td><td class='q-price'>54.18</td><td class='down'>-2.03%</td></tr><tr><td class='q-name'>君正股份<span class='q-code'>300223</span></td><td class='q-mkt'>深A</td><td class='q-price'>93.06</td><td class='down'>-2.01%</td></tr><tr><td class='q-name'>南大光电<span class='q-code'>300346</span></td><td class='q-mkt'>深A</td><td class='q-price'>47.20</td><td class='up'>+1.92%</td></tr><tr><td class='q-name'>中国人保<span class='q-code'>601319</span></td><td class='q-mkt'>沪A</td><td class='q-price'>7.33</td><td class='down'>-1.87%</td></tr><tr><td class='q-name'>探路者<span class='q-code'>300005</span></td><td class='q-mkt'>深A</td><td class='q-price'>8.16</td><td class='down'>-1.69%</td></tr><tr><td class='q-name'>ST亚光<span class='q-code'>300123</span></td><td class='q-mkt'>深A</td><td class='q-price'>3.55</td><td class='down'>-1.66%</td></tr><tr><td class='q-name'>先导智能<span class='q-code'>300450</span></td><td class='q-mkt'>深A</td><td class='q-price'>27.33</td><td class='down'>-1.51%</td></tr><tr><td class='q-name'>赣锋锂业<span class='q-code'>002460</span></td><td class='q-mkt'>深A</td><td class='q-price'>33.10</td><td class='down'>-1.28%</td></tr><tr><td class='q-name'>*ST易录<span class='q-code'>300212</span></td><td class='q-mkt'>深A</td><td class='q-price'>7.01</td><td class='down'>-1.27%</td></tr><tr><td class='q-name'>海默科技<span class='q-code'>300084</span></td><td class='q-mkt'>深A</td><td class='q-price'>7.11</td><td class='down'>-1.25%</td></tr><tr><td class='q-name'>飞凯材料<span class='q-code'>300398</span></td><td class='q-mkt'>深A</td><td class='q-price'>29.45</td><td class='down'>-1.17%</td></tr><tr><td class='q-name'>迈普医学<span class='q-code'>301033</span></td><td class='q-mkt'>深A</td><td class='q-price'>48.10</td><td class='down'>-1.13%</td></tr><tr><td class='q-name'>天齐锂业<span class='q-code'>002466</span></td><td class='q-mkt'>深A</td><td class='q-price'>32.12</td><td class='down'>-1.11%</td></tr><tr><td class='q-name'>农业银行<span class='q-code'>601288</span></td><td class='q-mkt'>沪A</td><td class='q-price'>7.39</td><td class='down'>-1.07%</td></tr><tr><td class='q-name'>光大同创<span class='q-code'>301387</span></td><td class='q-mkt'>深A</td><td class='q-price'>34.90</td><td class='down'>-1.02%</td></tr><tr><td class='q-name'>宇瞳光学<span class='q-code'>300790</span></td><td class='q-mkt'>深A</td><td class='q-price'>14.00</td><td class='down'>-0.99%</td></tr><tr><td class='q-name'>胜宏科技<span class='q-code'>300476</span></td><td class='q-mkt'>深A</td><td class='q-price'>124.55</td><td class='down'>-0.73%</td></tr><tr><td class='q-name'>星源卓镁<span class='q-code'>301398</span></td><td class='q-mkt'>深A</td><td class='q-price'>44.74</td><td class='up'>+0.54%</td></tr><tr><td class='q-name'>博俊科技<span class='q-code'>300926</span></td><td class='q-mkt'>深A</td><td class='q-price'>14.05</td><td class='down'>-0.50%</td></tr><tr><td class='q-name'>美畅股份<span class='q-code'>300861</span></td><td class='q-mkt'>深A</td><td class='q-price'>11.92</td><td class='down'>-0.25%</td></tr></tbody></table></div><p class="q-sub-title">其它市场（17 只）<span class="q-sub-note">非沪深 A 股，一般不能在 A 股账户交易，仅作外围参考</span></p><div class="table-wrap"><table class="quote-table muted-table"><thead><tr><th>个股</th><th>市场</th><th>现价</th><th>涨跌</th></tr></thead><tbody><tr><td class='q-name'>美光科技<span class='q-code'>MU</span></td><td class='q-mkt'>美股</td><td class='q-price'>739.08</td><td class='up'>+11.11%</td></tr><tr><td class='q-name'>特斯拉<span class='q-code'>TSLA</span></td><td class='q-mkt'>美股</td><td class='q-price'>349.02</td><td class='down'>-4.30%</td></tr><tr><td class='q-name'>微软<span class='q-code'>MSFT</span></td><td class='q-mkt'>美股</td><td class='q-price'>457.89</td><td class='down'>-3.98%</td></tr><tr><td class='q-name'>英伟达<span class='q-code'>NVDA</span></td><td class='q-mkt'>美股</td><td class='q-price'>132.82</td><td class='up'>+2.28%</td></tr><tr><td class='q-name'>百度<span class='q-code'>BIDU</span></td><td class='q-mkt'>美股</td><td class='q-price'>64.10</td><td class='up'>+2.28%</td></tr><tr><td class='q-name'>理想汽车<span class='q-code'>LI</span></td><td class='q-mkt'>美股</td><td class='q-price'>10.50</td><td class='down'>-2.05%</td></tr><tr><td class='q-name'>小鹏集团-W<span class='q-code'>09868</span></td><td class='q-mkt'>港股</td><td class='q-price'>31.30</td><td class='down'>-1.94%</td></tr><tr><td class='q-name'>京东<span class='q-code'>JD</span></td><td class='q-mkt'>美股</td><td class='q-price'>26.54</td><td class='up'>+1.53%</td></tr><tr><td class='q-name'>博通<span class='q-code'>AVGO</span></td><td class='q-mkt'>美股</td><td class='q-price'>316.37</td><td class='up'>+1.39%</td></tr><tr><td class='q-name'>哔哩哔哩<span class='q-code'>BILI</span></td><td class='q-mkt'>美股</td><td class='q-price'>12.46</td><td class='up'>+0.81%</td></tr><tr><td class='q-name'>网易<span class='q-code'>09999</span></td><td class='q-mkt'>港股</td><td class='q-price'>166.70</td><td class='up'>+0.73%</td></tr><tr><td class='q-name'>亚马逊<span class='q-code'>AMZN</span></td><td class='q-mkt'>美股</td><td class='q-price'>257.55</td><td class='down'>-0.72%</td></tr><tr><td class='q-name'>阿里巴巴<span class='q-code'>BABA</span></td><td class='q-mkt'>美股</td><td class='q-price'>87.55</td><td class='up'>+0.69%</td></tr><tr><td class='q-name'>苹果<span class='q-code'>AAPL</span></td><td class='q-mkt'>美股</td><td class='q-price'>352.27</td><td class='down'>-0.50%</td></tr><tr><td class='q-name'>蔚来<span class='q-code'>NIO</span></td><td class='q-mkt'>美股</td><td class='q-price'>2.31</td><td class='down'>-0.43%</td></tr><tr><td class='q-name'>拼多多<span class='q-code'>PDD</span></td><td class='q-mkt'>美股</td><td class='q-price'>89.12</td><td class='down'>-0.03%</td></tr><tr><td class='q-name'>小鹏集团<span class='q-code'>XPEV</span></td><td class='q-mkt'>美股</td><td class='q-price'>7.97</td><td class='flat'>+0.00%</td></tr></tbody></table></div><p class="muted small">未取到行情：谷歌</p>
+  </section>
+
+  <section class="block" id="news">
+    <details class="fold">
+      <summary>
+        <h2>分板块新闻<span class="h2-count">180 条</span></h2>
+        <span class="fold-hint"><span class="fold-label"></span><span class="fold-arrow"></span></span>
+      </summary>
+      <section class="news-group"><h3>宏观政策<span class="count">21</span></h3><div class="news-card"><div class="news-text">【美联储明年1月加息25个基点的概率73.5%】据CME“美联储观察”，美联储明年1月加息25个基点的概率73.5%，维持利率不变的概率为26.5%。美联储到明年3月维持利率不变的概率为7.0%，累计加息25个基点的概率38.9%，累计加息50个基点的概率为54.2%。</div><div class="news-meta"><span class="time">2026-12-10 06:14</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge continuing">持续关注 · 第 5 天</span><span class="src-list">首次 11-30</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">【聚焦重大工程重点领域，资金加力稳增长扩投资】雅下水电、川藏铁路等重大工程建设有序推进，平陆运河建成试通航，三峡水运新通道主体工程、广州新机场开工建设……重大项目建设不断刷新进度条，离不开资金的有力保障。今年以来，各路资金围绕稳增长、扩投资全面发力，有力支持了“十五五”规划重大工程项目、“六张网”等重点领域投资。专家表示，明年要更加注重提升资金使用效率，加快项目建设进度，促进投资止跌回稳。（中证报）</div><div class="news-meta"><span class="time">2026-12-10 06:38</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">【7天期资金价格回落，业内人士称年末流动性有望保持平稳】临近年末，银行间市场7天期资金价格降至近79个月来低位。12月9日，存款类机构7天期质押式回购加权平均利率（DR007）报1.2685%，为2020年5月以来最低水平。跨月后，非银机构隔夜融资成本也有所回落，与银行之间的融资成本差距收窄。12月以来，央行加量续作3个月期买断式逆回购，为银行提供跨年资金。同业活期存款利率下调后，货币基金、理财等机构对短期同业存单的配置需求有所增加。展望年末，受访人士预计，月中缴税和跨年备付仍可能带来阶段性扰动，但随着下旬财政支出加快，资金面波动幅度或较为有限。（上证报）</div><div class="news-meta"><span class="time">2026-12-10 06:27</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">12月10日国内四大证券报纸、重要财经媒体头版头条内容精华摘要</div><div class="news-meta"><span class="time">2026-12-10 06:03</span><span class="src">东方财富-宏观政策</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://finance.eastmoney.com/news/1345,202612103951600568.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">东方财富财经早餐 12月10日周四</div><div class="news-meta"><span class="time">2026-12-10 06:00</span><span class="src">东方财富-宏观政策</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://finance.eastmoney.com/news/1345,202612093951517629.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">巴西央行：该决定为一致通过。</div><div class="news-meta"><span class="time">2026-12-10 05:55</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">美国白宫：总统特朗普表示，人工智能创新必须增强网络安全。摩根大通首席执行官杰米·戴蒙表达了该集团进一步合作的承诺。美国副总统万斯敦促行业领导人加强协调努力。</div><div class="news-meta"><span class="time">2026-12-10 05:54</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">据美国白宫消息，总统特朗普表示，人工智能创新必须增强网络安全。</div><div class="news-meta"><span class="time">2026-12-10 05:53</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">巴西政府：对欧盟恢复授权巴西出口禽肉和蜂蜜名单的投票结果感到失望。正在考虑采取适当措施，维护生产商和出口商的利益。</div><div class="news-meta"><span class="time">2026-12-10 05:36</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">【特朗普抨击美联储政策，呼吁降息】美国总统特朗普在真相社交平台发文称， 美联储正竭尽所能，扼杀美国史上潜力最强的经济。他们不该加息，而应当降息，把这笔巨大的息差资金用来偿还债务 —— 我们的利息支出会下降，经济将蓬勃发展。这笔息差规模十分庞大。 然而美联储却说：‘经济势头很强，那就打压它。’他们患上了通胀恐惧症，没有意识到，经济向好并不会引发通胀，愚蠢的政策才会。 让我们的国家实现前所未有的增长！我们应当享有全球最低利率，因为我们支撑着多数国家维持偿付能力，甚至帮助它们跻身发达行列。只要我一纸命令切断对它们的扶持，它们就不再拥有这样的地位。</div><div class="news-meta"><span class="time">2026-12-10 05:25</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">美国总统特朗普：与其加息，不如降息，并利用巨大的利差来偿还债务。</div><div class="news-meta"><span class="time">2026-12-10 05:23</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">美国总统特朗普：美联储患上了“通胀怯场症”。</div><div class="news-meta"><span class="time">2026-12-10 05:23</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">《二十大以来重要文献选编》解读</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://politics.people.com.cn/n1/2026/1210/c461001-40848620.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">国家国防科工局原党组成员、副局长卞志刚严重违纪违法被开除党籍和公职</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848642.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">安徽省政协原党组成员、副主席姚玉舟严重违纪违法被开除党籍</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848641.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">内塔尼亚胡或将失去总理职位：以色列政坛将迎来关键时刻。</div><div class="news-meta"><span class="time">2026-12-09 20:31</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745749.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">韩国最高法院院长面临弹劾动议：中新社首尔12月9日电 (记者 金旭)韩国执政党共同民主党当地时间9日联合祖国革新党等政党共同提出针对大法院(最高法院)院长曹喜大的弹劾动议案。</div><div class="news-meta"><span class="time">2026-12-09 20:28</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745709.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">亚行预测亚太发展中经济体今明两年经济增长5%：中新社马尼拉12月9日电 (记者 周璟)亚洲开发银行9日发布《2026年亚洲发展展望》更新报告，维持9月对亚太发展中经济体2026年经济增长5%的预测，同时将2027年增长预期下调0.1个百分点至5%。</div><div class="news-meta"><span class="time">2026-12-09 20:27</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti up">利好</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745704.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">内塔尼亚胡遭“双重打击”：司法改革关键法律被废，总理职位面临挑战：中新网12月9日电 据美国有线电视新闻网(CNN)当地时间9日报道，以色列议会以65票赞成、44票反对，通过废除内塔尼亚胡政府司法改革中一项关键法律的法案。</div><div class="news-meta"><span class="time">2026-12-09 19:48</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745737.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">马来西亚2022年以来下架逾41万条网络诈骗内容：中新社吉隆坡12月9日电 (记者 刘育英)马来西亚通信部9日书面答复国会议员询问时称，2022年1月1日至2026年11月30日，网络服务提供商应马来西亚通信和多媒体委员会要求，累计下架41.08万条涉及诈骗及冒充他人身份的网络内容，同期移除近6.7万条虚假信息。</div><div class="news-meta"><span class="time">2026-12-09 18:31</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745624.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">韩国执政党等四党提交最高法院院长弹劾动议案</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/a939f465237b45f7873fcd53e3e447c9/c.html" target="_blank" rel="noopener">原文↗</a></div></div></section><section class="news-group"><h3>个股公告<span class="count">84</span></h3><div class="news-card"><div class="news-text">【英伟达将黄仁勋年薪降至1美元 2028财年结束前不再发放额外奖励】英伟达周三在申报文件中宣布，首席执行官黄仁勋的基本年薪将为1美元，而且在2028财年结束前不会获得任何额外的现金或股权激励奖励。在之前三个财年，黄仁勋的年薪均超过3400万美元。黄仁勋11月11日辞去首席执行官职务时，放弃了所有尚未归属的股权奖励。假设这些奖励全部按最高水平归属，其价值可达1.89亿美元。尽管薪酬削减的绝对金额很大，但相对于黄仁勋的财富而言，仅占很小一部分。根据彭博亿万富豪指数，截至周三收盘，黄仁勋的身家为1112亿美元，其中几乎全部为英伟达股票。</div><div class="news-meta"><span class="time">2026-12-10 06:01</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达已向美国证券交易委员会提交10-Q季度报告。</div><div class="news-meta"><span class="time">2026-12-10 05:33</span><span class="src">东方财富</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：东方财富、新浪财经</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">中国人保：向特定对象发行A股股票获证监会同意注册批复：36氪获悉，中国人保公告，公司收到证监会出具的《关于同意中国人民保险集团股份有限公司向特定对象发行股票注册的批复》，同意公司向特定对象发行股票的注册申请。本次发行应严格按照报送上交所的申报文件和发行方案实施，批复自同意注册之日起12个月内有效。</div><div class="news-meta"><span class="time">2026-12-09 20:57</span><span class="src">36氪</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：36氪、东方财富</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">中国人保</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104995766535936?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">农业银行：向特定对象发行A股股票获证监会同意注册批复：36氪获悉，农业银行公告，公司已收到证监会出具的《关于同意中国农业银行股份有限公司向特定对象发行股票注册的批复》，同意公司向特定对象发行股票的注册申请。本次发行应严格按照报送上交所的申报文件和发行方案实施，批复自同意注册之日起12个月内有效。公司董事会将根据批复文件和相关法律法规要求，在规定期限内办理本次发行相关事宜。</div><div class="news-meta"><span class="time">2026-12-09 20:40</span><span class="src">36氪</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：36氪、东方财富</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">农业银行</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104979132040961?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">先导智能(300450)：H股公告-翌日披露报表</div><div class="news-meta"><span class="time">2026-12-09 12:05</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge continuing">持续关注 · 第 7 天</span><span class="src-list">首次 11-30</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">先导智能(300450)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717348.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">隆利科技(300752)：关于回购股份事项前十名股东和前十名无限售条件股东持股情况的公告</div><div class="news-meta"><span class="time">2026-12-09 10:20</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge continuing">持续关注 · 第 2 天</span><span class="src-list">首次 12-07</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">隆利科技(300752)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225716651.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">隆利科技(300752)：回购股份报告书公告</div><div class="news-meta"><span class="time">2026-12-09 10:20</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge continuing">持续关注 · 第 2 天</span><span class="src-list">首次 12-07</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">隆利科技(300752)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225716650.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">隆利科技(300752)：关于取得金融机构股票回购贷款承诺函的公告</div><div class="news-meta"><span class="time">2026-12-09 10:18</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge continuing">持续关注 · 第 2 天</span><span class="src-list">首次 12-07</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">隆利科技(300752)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225716652.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">铂科新材(300811)：关于回购股份注销完成暨股份变动的公告</div><div class="news-meta"><span class="time">2026-12-09 08:54</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge continuing">持续关注 · 第 2 天</span><span class="src-list">首次 11-30</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">铂科新材</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225715771.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">博通首席财务官：预计第一季度综合毛利率约为71%。</div><div class="news-meta"><span class="time">2026-12-10 06:31</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">博通首席财务官：预计第一季度基础设施软件收入约为86亿美元。</div><div class="news-meta"><span class="time">2026-12-10 06:31</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">软件</span><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">博通首席财务官：预计第一季度半导体收入约为301亿美元。</div><div class="news-meta"><span class="time">2026-12-10 06:31</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体</span><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">【10月以来A股公司回购增持持续升温】今年四季度以来，A股上市公司回购增持持续升温，不少企业以真金白银回馈市场，释放出对自身长期发展价值的信心。Wind数据显示，10月至今，新增超过730家公司披露回购或增持计划。其中，不仅有长鑫科技、海光信息、中际旭创、格力电器等产业龙头的大手笔回购增持，也有东阳光、紫金矿业、豪威集团等公司开展“多轮回购”计划。（上证报）</div><div class="news-meta"><span class="time">2026-12-10 06:22</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti up">利好</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">博通首席执行官：前沿模型客户对人工智能的需求继续超过我们的供应能力。</div><div class="news-meta"><span class="time">2026-12-10 06:18</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人工智能</span><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">摩根士丹利将赣锋锂业A股评级下调至平配，目标价35.50元人民币；将天齐锂业A股评级下调至平配，目标价34.20元人民币。</div><div class="news-meta"><span class="time">2026-12-10 06:18</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti down">利空</span><span class="tags"><span class="tag">锂电</span><span class="tag stock">赣锋锂业</span><span class="tag stock">天齐锂业</span></span></div></div><div class="news-card"><div class="news-text">博通预计2027财年AI相关收入达1250亿美元。</div><div class="news-meta"><span class="time">2026-12-10 06:17</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人工智能</span><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">博通首席执行官：正与五大前沿模型构建商合作，制定2029年及以后的XPU部署路线图。</div><div class="news-meta"><span class="time">2026-12-10 06:15</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人工智能</span><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">博通首席执行官：公司预计在2027财年向四家前沿客户大批量出货不同型号的XPU。 2028 年公司已做好准备，面向四家客户大规模量产至少五款下一代 XPU。</div><div class="news-meta"><span class="time">2026-12-10 06:14</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人工智能</span><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">英伟达：2026年11月，基于一项可观察到的交易估算，公司持有的一项非上市股权证券产生了127亿美元的未实现收益。因非上市证券投资亏损，计提18亿美元资产减值损失。</div><div class="news-meta"><span class="time">2026-12-10 06:09</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人工智能</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达： 公司未能对通过举报热线收到的报告建立有效的评估及上报管控流程。</div><div class="news-meta"><span class="time">2026-12-10 06:07</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：新云合作伙伴在融资、数据中心基础设施建设进度上已经出现延迟，且后续可能继续遇到延期问题。</div><div class="news-meta"><span class="time">2026-12-10 06:04</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：已同意从合作伙伴处购买Neocloud算力，若该算力未出售给第三方客户。</div><div class="news-meta"><span class="time">2026-12-10 06:02</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达表示，与部分投资级客户达成的安排（包括延长付款期限）将继续影响经营性现金流的确认时点。</div><div class="news-meta"><span class="time">2026-12-10 06:02</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：若未能确保有效的继任计划及关键岗位人员的平稳过渡，可能会扰乱其战略规划与执行。</div><div class="news-meta"><span class="time">2026-12-10 06:00</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：在许可项目下出货的任何 H200 芯片，进口至美国时将征收 25% 关税；公司无法将该关税成本转嫁给客户。</div><div class="news-meta"><span class="time">2026-12-10 06:00</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达表示，近期发生的事件及由此引发的关注可能对员工士气、投资者信心以及公司招聘和留住员工的能力造成不利影响。</div><div class="news-meta"><span class="time">2026-12-10 05:59</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：普华永道在其 2026 财年 10-K 年报中的报告不应再被采信。</div><div class="news-meta"><span class="time">2026-12-10 05:59</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：不应依赖2025财年年报。</div><div class="news-meta"><span class="time">2026-12-10 05:58</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：近期事件及相关关注可能对公司员工士气、投资者信心以及招聘和留任能力产生不利影响。</div><div class="news-meta"><span class="time">2026-12-10 05:58</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">【英伟达：第三财季结束至12月7日新增投资承诺达110亿美元】英伟达在提交美国证券交易委员会（SEC）的文件中披露，2027财年第三财季结束至12月7日期间，公司已购买或承诺购买总额达110亿美元的新投资，涵盖可交易及非可交易投资。</div><div class="news-meta"><span class="time">2026-12-10 05:57</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：2027财年前九个月，因H200芯片库存过剩及采购义务，计提4亿美元减值准备。</div><div class="news-meta"><span class="time">2026-12-10 05:57</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：自第三季度结束后至 12 月 7 日，已买入或承诺投入合计 110 亿美元的有价与非有价投资。</div><div class="news-meta"><span class="time">2026-12-10 05:56</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达正在审查员工的美国安全许可要求。</div><div class="news-meta"><span class="time">2026-12-10 05:55</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：高级管理层未能营造适当的基调。</div><div class="news-meta"><span class="time">2026-12-10 05:54</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：包括美国证券交易委员会、司法部及商务部在内的政府实体以及多个州级监管机构，正在调查黄仁勋的相关关系及公司内部控制情况。</div><div class="news-meta"><span class="time">2026-12-10 05:52</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：2027财年第三季度财务报告内部控制未发生任何重大变化，亦无可能对该内部控制产生重大影响的变化。</div><div class="news-meta"><span class="time">2026-12-10 05:51</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：我们认为与此次出口管制合规事项相关的潜在罚款和处罚合理存在可能性，且可能构成重大影响。</div><div class="news-meta"><span class="time">2026-12-10 05:51</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达警告，AI计算新云服务商正面临融资延迟。</div><div class="news-meta"><span class="time">2026-12-10 05:50</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达警告称，提供人工智能算力的新兴云服务商（Neoclouds）正面临融资延迟。</div><div class="news-meta"><span class="time">2026-12-10 05:50</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达董事会：白宫表示没有证据表明黄仁勋违反法律。</div><div class="news-meta"><span class="time">2026-12-10 05:50</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：可能需要开展额外的尽职调查或审计，暂停或停止向部分客户及合作伙伴销售产品，这可能会对业绩产生负面影响。</div><div class="news-meta"><span class="time">2026-12-10 05:49</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：10-K 报告中的关键会计估计不存在重大变动。</div><div class="news-meta"><span class="time">2026-12-10 05:48</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：截至10月25日，已就涉及渠道库存及加密货币挖矿GPU需求影响的证券集体诉讼计提1.07亿美元。</div><div class="news-meta"><span class="time">2026-12-10 05:47</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达表示，若违反出口管制规定将主动上报。</div><div class="news-meta"><span class="time">2026-12-10 05:46</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：已识别出内部控制方面的重大缺陷。</div><div class="news-meta"><span class="time">2026-12-10 05:46</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达表示，其披露控制程序未有效运行。</div><div class="news-meta"><span class="time">2026-12-10 05:45</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达美股盘后涨超2%，此前一度跌超5%。</div><div class="news-meta"><span class="time">2026-12-10 05:44</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti up">利好</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">【英伟达提交此前推迟的10-Q文件】英伟达已向美国证券交易委员会提交10-Q季度报告。此前关于英伟达向美国证券交易委员会提交10-Q文件的预警已撤回。</div><div class="news-meta"><span class="time">2026-12-10 05:43</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">【英伟达文件披露黄仁勋曾辞去CEO职务后重新获任 薪酬降至每年1美元】英伟达提交美国证券交易委员会（SEC）的文件显示，黄仁勋于2026年11月11日辞去公司总裁兼首席执行官职务，随后重新获任。在截至2028财年的期间，其年度基本薪酬将降至1美元，且不会获得现金激励或新的股权奖励。文件还显示，黄仁勋放弃了价值1.89亿美元的未归属股权奖励。此外，英伟达每位高管将获得价值1500万美元的限制性股票单位（RSU）留任奖励。科莱特·克雷斯（ColetteM.Kress）因担任临时CEO，将获得25万美元现金津贴及价值2000万美元的RSU奖励。英伟达美股盘后转涨，此前一度跌超7%。</div><div class="news-meta"><span class="time">2026-12-10 05:43</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti up">利好</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达在 2028 财年高管薪酬方案流程中不会授予股权奖励。</div><div class="news-meta"><span class="time">2026-12-10 05:42</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达首席财务官科莱特·克雷斯在担任临时职务期间将获得25万美元现金津贴。</div><div class="news-meta"><span class="time">2026-12-10 05:42</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达首席财务官科莱特·克雷斯将因担任临时首席执行官获得2000万美元限制性股票单位奖励。</div><div class="news-meta"><span class="time">2026-12-10 05:41</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达：黄仁勋因辞职放弃约1.89亿美元未归属股权。</div><div class="news-meta"><span class="time">2026-12-10 05:41</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达盘后一度跳水跌超7%，最低触及约123美元（较收盘价跌幅约 7.4%）。</div><div class="news-meta"><span class="time">2026-12-10 05:41</span><span class="src">东方财富</span><span class="badge unverified">待核实</span><span class="badge senti down">利空</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达首席执行官黄仁勋的年薪将降至1美元，该安排持续至2028财年。</div><div class="news-meta"><span class="time">2026-12-10 05:41</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">英伟达补交10-Q表 并宣布黄仁勋年薪降至1美元</div><div class="news-meta"><span class="time">2026-12-10 05:33</span><span class="src">东方财富-宏观政策</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span><a class="src-link" href="https://finance.eastmoney.com/news/1345,202612103951609423.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">提示：此前关于英伟达向美国证券交易委员会提交10-Q文件的预警已撤回。</div><div class="news-meta"><span class="time">2026-12-10 05:33</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体设备</span><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">ST豆神：全资孙公司签订3.09亿元算力服务合同：36氪获悉，ST豆神公告，公司全资孙公司北京豆神智算科技有限公司与客户VD签署《算力服务合同》，提供标准化GPU算力技术服务，服务期限60个月，合同含税总金额为3.09亿元。</div><div class="news-meta"><span class="time">2026-12-09 20:36</span><span class="src">36氪</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">ST豆神</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104932176266759?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">ST亚光(300123)：关于庭外重组进展暨与投资人签署重整投资协议的公告</div><div class="news-meta"><span class="time">2026-12-09 14:56</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">ST亚光(300123)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717615.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">*ST易录(300212)：关于召开第一次债权人会议的提示性公告</div><div class="news-meta"><span class="time">2026-12-09 12:58</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">*ST易录(300212)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717533.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">*ST易录(300212)：北京易华录信息技术股份有限公司重整计划草案</div><div class="news-meta"><span class="time">2026-12-09 12:56</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">*ST易录(300212)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717534.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">胜宏科技(300476)：关于公司高级管理人员辞任的公告</div><div class="news-meta"><span class="time">2026-12-09 12:26</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">胜宏科技(300476)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717425.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">宇瞳光学(300790)：关于持股5%以上股东及其一致行动人权益变动触及1%整数倍及触及5%整数倍的公告</div><div class="news-meta"><span class="time">2026-12-09 11:48</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">宇瞳光学(300790)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717221.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">宇瞳光学(300790)：关于董事和高级管理人员持股情况变动的公告</div><div class="news-meta"><span class="time">2026-12-09 11:48</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">宇瞳光学(300790)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717220.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">宇瞳光学(300790)：简式权益变动报告书</div><div class="news-meta"><span class="time">2026-12-09 11:48</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">宇瞳光学(300790)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717216.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">ST豆神(300010)：关于全资孙公司签订算力服务合同的公告</div><div class="news-meta"><span class="time">2026-12-09 11:48</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">ST豆神(300010)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717228.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">光大同创(301387)：关于董事会完成换届选举暨聘任高级管理人员的公告</div><div class="news-meta"><span class="time">2026-12-09 11:48</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">光大同创(301387)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717215.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">明阳电路(300739)：关于筹划发行H股股票并在香港联合交易所有限公司上市的提示性公告</div><div class="news-meta"><span class="time">2026-12-09 11:46</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">明阳电路(300739)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717229.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">飞凯材料(300398)：回购股份报告书</div><div class="news-meta"><span class="time">2026-12-09 11:18</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">飞凯材料(300398)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717176.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">晓鸣股份(300967)：关于董事会完成换届选举及聘任高级管理人员、证券事务代表、内审负责人的公告</div><div class="news-meta"><span class="time">2026-12-09 11:16</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">晓鸣股份(300967)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717106.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">晓鸣股份(300967)：关于选举第六届董事会职工代表董事的公告</div><div class="news-meta"><span class="time">2026-12-09 11:16</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">晓鸣股份(300967)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717105.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">晓鸣股份(300967)：关于聘任董事会秘书的公告</div><div class="news-meta"><span class="time">2026-12-09 11:16</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">晓鸣股份(300967)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717101.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">星源卓镁(301398)：关于选举第四届董事会职工代表董事的公告</div><div class="news-meta"><span class="time">2026-12-09 11:16</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">星源卓镁(301398)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717100.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">星源卓镁(301398)：关于董事会完成换届选举及聘任高级管理人员、证券事务代表的公告</div><div class="news-meta"><span class="time">2026-12-09 11:16</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">星源卓镁(301398)</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717096.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">美畅股份(300861)：关于回购股份事项前十大股东及前十大无限售条件股东持股情况的公告</div><div class="news-meta"><span class="time">2026-12-09 10:16</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">美畅股份</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225716570.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">腾亚精工(301125)：关于实际控制人之一致行动人协议转让部分公司股份完成过户登记的公告</div><div class="news-meta"><span class="time">2026-12-09 10:14</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">腾亚精工</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225716569.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">海默科技(300084)：关于持股5%以上股东权益变动触及1%整数倍的提示性公告</div><div class="news-meta"><span class="time">2026-12-09 09:52</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">海默科技</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225716098.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">迈普医学(301033)：关于首次回购公司股份的公告</div><div class="news-meta"><span class="time">2026-12-09 09:40</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">迈普医学</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225716224.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">腾远钴业(301219)：关于回购公司股份方案的公告暨回购股份报告书</div><div class="news-meta"><span class="time">2026-12-09 09:08</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">腾远钴业</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225715821.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">南大光电(300346)：关于回购股份事项前十大股东和前十大无限售条件股东持股情况的公告</div><div class="news-meta"><span class="time">2026-12-09 08:42</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">南大光电</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225715690.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">博俊科技(300926)：关于回购股份比例达到 1%的进展公告</div><div class="news-meta"><span class="time">2026-12-09 08:24</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">博俊科技</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225715629.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">君正股份(300223)：回购股份注销完成暨股份变动公告</div><div class="news-meta"><span class="time">2026-12-09 08:20</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">君正股份</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225715591.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">探路者(300005)：关于取得金融机构股票回购专项贷款承诺函的公告</div><div class="news-meta"><span class="time">2026-12-09 08:20</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">探路者</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225715590.PDF" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">生物谷(920266)：关于持股 5%以上股东权益变动触及5%整数倍的提示性公告</div><div class="news-meta"><span class="time">2026-12-08 16:00</span><span class="src">巨潮资讯-公告</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">生物谷</span></span><a class="src-link" href="http://static.cninfo.com.cn/finalpage/2026-12-09/1225717415.PDF" target="_blank" rel="noopener">原文↗</a></div></div></section><section class="news-group"><h3>行业动态<span class="count">1</span></h3><div class="news-card"><div class="news-text">【Anthropic：建议从预训练中移除高风险数据】Anthropic在一篇博客文章中表示，建议人工智能（AI）开发者在预训练阶段过滤掉高风险数据，因为这类数据可能导致模型出现不对齐问题。文章指出：“过滤可以减少自发性不对齐等狭隘行为，并且它还可以通过改善助手先验，帮助对齐效果更广泛地泛化。”Anthropic表示，公司“目前正在研究过滤之外的方法，以改善预训练中的对齐效果”。</div><div class="news-meta"><span class="time">2026-12-10 06:28</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人工智能</span></span></div></div></section><section class="news-group"><h3>国际市场<span class="count">60</span></h3><div class="news-card"><div class="news-text">俄法院延长涉间谍案日本记者羁押期至明年3月：俄罗斯莫斯科列福尔托沃区法院9日决定，将涉嫌间谍案的日本《北海道新闻》记者的羁押期限由今年12月12日到期延长至2027年3月13日。</div><div class="news-meta"><span class="time">2026-12-10 06:03</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 3 家媒体 · 来源：东方财富、中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745874.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">俄外交部：俄外长将率团出席二十国集团峰会：12月9日，俄罗斯外交部发言人扎哈罗娃在例行记者会上表示，根据俄总统普京委托，俄外长拉夫罗夫将率俄代表团出席12月14日至15日在美国迈阿密举行的二十国集团领导人峰会。代表团成员包括总统办公厅领导层及相关专家、俄外交部及经济部门官员。</div><div class="news-meta"><span class="time">2026-12-10 05:59</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 3 家媒体 · 来源：中新网国际、中新网滚动、新浪财经</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745873.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">谷歌论文：破解比特币私钥需13台互联量子计算机，目前无实际威胁：谷歌的一篇论文指出，若要在大约21秒内破解比特币密钥，需要13台相互连接的量子计算机，而目前这类计算机尚不存在。谷歌量子人工智能（Google QuantumAI）团队的一篇理论论文估算，通过量子网络连接13台容错量子计算机，可以在约21秒内还原出secp256k1私钥，从而将拦截待确认交易的成功率从61%提升至96%。然而，目前并不存在这样的设备；专家预计此类技术最早也要到2030年之后才可能实现，且量子网络技术本身也尚未解决。因此，比特币目前并不面临迫在眉睫的风险。（财联社）</div><div class="news-meta"><span class="time">2026-12-09 20:34</span><span class="src">36氪</span><span class="badge confirmed">已确认</span><span class="src-list">· 3 家媒体 · 来源：36氪、东方财富、东方财富-宏观政策</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">比特币</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104972680857352?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">美联储主席：通胀水平依然过高 给美民众带来沉重负担：当地时间12月9日，美联储主席凯文·沃什在货币政策会议后的新闻发布会上表示，尽管美国经济依然强劲且具有韧性，劳动力市场保持稳定，但通胀水平持续高于目标，价格上涨已波及52%的商品和服务，通胀呈现出更为普遍的特征。</div><div class="news-meta"><span class="time">2026-12-10 06:17</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti down">利空</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745877.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">哥伦比亚总统称遭遇未遂袭击 事件致一死一重伤：哥伦比亚总统德拉埃斯普列亚12月9日透露，他在该国西南部纳里尼奥省首府帕斯托遭遇一起针对他的未遂袭击。</div><div class="news-meta"><span class="time">2026-12-10 06:13</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745876.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">巴西一输电塔倒塌 造成6人死亡：当地时间9日，巴西东南部米纳斯吉拉斯州博卡尤瓦市发生一起输电塔倒塌事故，造成6人死亡。</div><div class="news-meta"><span class="time">2026-12-10 06:12</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745875.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">美联储宣布加息25个基点：当地时间12月9日，美国联邦储备委员会以12票赞成、0票反对的结果，宣布将联邦基金利率目标区间上调25个基点，到4.00%至4.25%。这是美联储9月中旬启动加息以来第二次加息，符合市场预期。</div><div class="news-meta"><span class="time">2026-12-10 05:56</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti down">利空</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745872.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">巴西至12月9日Selic利率13.75%，预期13.75%，前值13.75%。</div><div class="news-meta"><span class="time">2026-12-10 05:54</span><span class="src">新浪财经</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：东方财富、新浪财经</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">中印尼合建电动汽车电池工厂投产：中新社雅加达12月9日电 (记者 李志全)由中印尼企业合建的电动汽车电池工厂9日在印度尼西亚西爪哇省卡拉旺产业园区举行投产仪式。印尼总统普拉博沃表示，该项目的顺利投产再次证明，印尼与中国的合作对实现互利共赢非常重要。</div><div class="news-meta"><span class="time">2026-12-10 05:54</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti up">利好</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745871.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">亚洲开发银行批准3000万美元贷款支持柬埔寨公路建设：中新社金边12月9日电 (张安琪 杨强)亚洲开发银行当地时间9日宣布向柬埔寨提供3000万美元优惠贷款，用于改善该国暹粒省公路交通网络，提升道路基础设施抵御极端天气的能力。</div><div class="news-meta"><span class="time">2026-12-10 05:53</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745870.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">尼泊尔一校车坠崖致3人遇难40余人受伤：中新社加德满都12月9日电 (记者 崔楠)尼泊尔中部阿尔加坎奇县9日发生一起校车坠崖事故，造成3人遇难、40余人受伤。</div><div class="news-meta"><span class="time">2026-12-10 05:52</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745869.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">涉外交人员监视指控 英国召见伊朗驻英大使：中新社伦敦12月9日电 (记者 欧阳开宇)英国政府当地时间9日召见伊朗驻英国大使，原因是一名英伊双重国籍男子被正式起诉，涉嫌为伊朗情报机构监视英国外交部工作人员，该案成为近期英伊安全摩擦的最新一例。</div><div class="news-meta"><span class="time">2026-12-10 05:52</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">英国</span></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745868.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">尼泊尔推介约250亿美元基础设施项目：中新社加德满都12月9日电 (记者 崔楠)第六届尼泊尔基础设施峰会9日在尼首都加德满都开幕。尼方在会上向国内外投资者推介40余个项目，预计总投资额约250亿美元。</div><div class="news-meta"><span class="time">2026-12-10 05:51</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">基础设施</span></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745867.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">泰国2026年水果推广活动带动贸易额逾110亿泰铢：中新社曼谷12月9日电 (王茜 李映民)泰国商务部国际贸易促进厅9日公布，泰国2026年通过开展水果市场推广、商务配对及海外销售对接等活动，带动贸易额超过110亿泰铢。泰方计划2027年继续扩大水果出口推广力度，将中国市场作为重点拓展方向。</div><div class="news-meta"><span class="time">2026-12-10 05:49</span><span class="src">中新网滚动</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：中新网国际、中新网滚动</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">水果</span></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-10/10745865.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">以官员称以黎将于10日举行新一轮军事层级会谈：当地时间12月9日，以色列方面消息援引一名以官员表态称，以色列与黎巴嫩将于10日举行新一轮军事层级会谈。会谈将通过视频会议进行。</div><div class="news-meta"><span class="time">2026-12-09 20:26</span><span class="src">中新网国际</span><span class="badge confirmed">已确认</span><span class="src-list">· 2 家媒体 · 来源：东方财富、中新网国际</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745748.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">英伟达盘后股价涨幅扩大至3%。</div><div class="news-meta"><span class="time">2026-12-10 06:42</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti up">利好</span><span class="tags"><span class="tag stock">英伟达</span></span></div></div><div class="news-card"><div class="news-text">新西兰联储助理行长西尔克：新西兰联储始终关注低汇率。</div><div class="news-meta"><span class="time">2026-12-10 06:39</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">新西兰联储</span></span></div></div><div class="news-card"><div class="news-text">新西兰联储助理行长西尔克：低汇率反映了新西兰的基本面和美元走强。</div><div class="news-meta"><span class="time">2026-12-10 06:39</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">新西兰联储</span></span></div></div><div class="news-card"><div class="news-text">新西兰联储助理行长西尔克：持续低汇率将影响通胀。</div><div class="news-meta"><span class="time">2026-12-10 06:39</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">新西兰联储</span></span></div></div><div class="news-card"><div class="news-text">谷歌AI Ultra试点将在第三方工具中接入Gemini 4。</div><div class="news-meta"><span class="time">2026-12-10 06:35</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">谷歌AI</span></span></div></div><div class="news-card"><div class="news-text">【美国众议院通过政府临时拨款法案】美国国会众议院9日以344票赞成、74票反对的表决结果通过一项政府临时拨款法案，以避免联邦政府从12日开始陷入部分停摆。该法案将为大部分政府支出提供资金直至明年3月19日，同时为立法机构、军事建设和退伍军人事务提供资金至明年9月底。不过，国会两院在政府拨款安排上有分歧。参议院正在酝酿推出一项内容更全面的综合性法案，众议院版本的临时拨款法案能否在参议院及时通过仍存在不确定性。（新华社）</div><div class="news-meta"><span class="time">2026-12-10 06:32</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">美国国会</span></span></div></div><div class="news-card"><div class="news-text">博通首席财务官：预计第一季度资本支出为14亿美元，用于半导体产能投资。</div><div class="news-meta"><span class="time">2026-12-10 06:32</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">博通</span></span></div></div><div class="news-card"><div class="news-text">英伟达表示，在评估产品被滥用或转移的风险并调查国家安全相关问题期间，可能会限制部分地区的供货。</div><div class="news-meta"><span class="time">2026-12-10 06:29</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">【内塔尼亚胡传统联盟被打破 以色列议会今日表决新政府】当地时间9日，埃森科特领导的以色列正直党和极端正统派犹太教政党圣经犹太教联盟签署联合执政协议，打破内塔尼亚胡与圣经犹太教联盟长期以来的政治联盟。同日，正直党向议会提交组阁协议及新政府施政纲领。北京时间今日（10日）23时30分，以色列议会拟对新政府进行信任投票。若新政府获得议会信任，埃森科特及其内阁成员随后将宣誓就职。（央视）</div><div class="news-meta"><span class="time">2026-12-10 06:28</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">【表决未通过，欧盟拟维持对巴西禽肉的进口禁令】欧盟成员国在12月9日的表决中未能就恢复巴西禽肉进口达成一致，导致禁令继续维持。尽管欧盟委员会的审计已确认巴西符合抗生素使用规定，但出于保护主义考量，成员国投票未获通过。此事将于2027年1月提交上诉委员会。巴西政府对此表示“愤慨”和“失望”，并警告可能采取“适当措施”反制，包括启动《经济互惠法》或欧盟-南共市协议的再平衡机制。</div><div class="news-meta"><span class="time">2026-12-10 06:28</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">全球市场：美股三大指数近乎平收 半导体、加密货币概念股走强 美光科技涨超11%</div><div class="news-meta"><span class="time">2026-12-10 06:15</span><span class="src">东方财富-宏观政策</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">半导体</span><span class="tag">加密货币</span><span class="tag stock">美光科技</span></span><a class="src-link" href="https://stock.eastmoney.com/news/11784,202612103951605359.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">埃及供应部长表示，尽管燃料价格上涨，但政府不会提高补贴面包的价格。</div><div class="news-meta"><span class="time">2026-12-10 06:15</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">【伊拉克总理会见伊朗外长 呼吁对话解决地区问题】伊拉克总理新闻办公室9日发表声明说，伊拉克总理扎伊迪当日与到访的伊朗外交部长阿拉格齐举行会谈，双方强调应通过对话解决问题，避免地区国家承受当前危机带来的冲击。扎伊迪说，伊拉克愿共同努力缓和地区危机，伊拉克政府坚持在共同利益和尊重主权的基础上，与周边国家建立稳固的关系。（央视新闻）</div><div class="news-meta"><span class="time">2026-12-10 06:10</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">市场消息：日本安全支出到2031财年将达到GDP的3%。</div><div class="news-meta"><span class="time">2026-12-10 06:09</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">周三（12月9日）纽约尾盘（周四北京时间05:59），离岸人民币（CNH）兑美元报6.6744元，较周二纽约尾盘涨5点，日内整体交投于6.6835-6.6732元区间，美联储宣布加息以来出现尖锐的V形走势。</div><div class="news-meta"><span class="time">2026-12-10 06:08</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人民币兑美元</span></span></div></div><div class="news-card"><div class="news-text">巴西央行：整体通胀加速。</div><div class="news-meta"><span class="time">2026-12-10 05:58</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">巴西央行</span></span></div></div><div class="news-card"><div class="news-text">巴西央行：劳动力市场仍具韧性，但边际上显现放缓迹象。</div><div class="news-meta"><span class="time">2026-12-10 05:57</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">巴西央行</span></span></div></div><div class="news-card"><div class="news-text">巴西央行：自上次会议以来发布的一组指标显示经济活动有所放缓，尤其是周期性较强的行业。</div><div class="news-meta"><span class="time">2026-12-10 05:57</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">巴西央行</span></span></div></div><div class="news-card"><div class="news-text">巴西央行：将密切关注事态发展，以保持货币政策足够紧缩，确保通胀向目标水平收敛。</div><div class="news-meta"><span class="time">2026-12-10 05:56</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">巴西央行</span></span></div></div><div class="news-card"><div class="news-text">【美媒：美联邦调查局局长秘访俄罗斯】据美国阿克西奥斯新闻网站9日报道，美国联邦调查局局长帕特尔日前访问俄罗斯，并与俄官员会晤。报道援引消息人士的话说，帕特尔于6日乘坐美国政府专机抵达莫斯科，并于8日离开。帕特尔在俄期间会见了俄罗斯联邦安全局局长博尔特尼科夫。报道说，美联邦调查局局长上次访问莫斯科还是2013年。联邦调查局或美司法部未对外公布此次访问，访问的具体目的也不明确。（新华社）</div><div class="news-meta"><span class="time">2026-12-10 05:55</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">富国银行将最优惠贷款利率上调至7.25%。</div><div class="news-meta"><span class="time">2026-12-10 05:52</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">美国总统特朗普重申伊朗镐山核设施威胁。</div><div class="news-meta"><span class="time">2026-12-10 05:44</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">特朗普谈及对伊朗打击行动：可能还会再实施一次打击。</div><div class="news-meta"><span class="time">2026-12-10 05:43</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">美国总统特朗普周三出席白宫人工智能工作组会议，讨论网络安全与人工智能议题。</div><div class="news-meta"><span class="time">2026-12-10 05:33</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">中国政府向国际调解院赠送“和韵梅瓶” 寓意和合共生、韵致悠长：中新社香港12月9日电 (记者 邱兆翔)中国政府向国际调解院赠礼仪式9日在香港举行。仪式上，中国外交部副部长华春莹代表中国政府向国际调解院赠送“和韵梅瓶”，寓意和合共生、韵致悠长。</div><div class="news-meta"><span class="time">2026-12-09 23:19</span><span class="src">中新网滚动</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">国际调解院</span></span><a class="src-link" href="https://www.chinanews.com.cn/dwq/2026/12-09/10745864.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">最新报告：全球基础研究前沿热度指数美国居首中国第二：中新网北京12月9日电 (记者 孙自法)12月9日在北京向全球发布的《2026研究前沿》《2026研究前沿热度指数》报告显示，综合11大学科领域整体表现，全球基础研究前沿热度指数中美位居第一梯队，美国以190.16分居首，中国以182.77分紧随其后，中美差距持续缩小。</div><div class="news-meta"><span class="time">2026-12-09 21:53</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">基础研究</span></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745827.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">最新天文研究称金星宜居最长维持3亿年 自转或致其大气不再宜居：中新网北京12月9日电 (记者 孙自法)施普林格·自然旗下专业学术期刊《自然-天文学》最新发表一篇论文称，一项建模研究表明，金星在形成后不久出现的宜居条件可能仅维持了最长3亿年，远短于此前估计的最长40亿年。该模型提示，这种宜居的大气可能加快了金星的自转，从而导致失控温室效应。</div><div class="news-meta"><span class="time">2026-12-09 21:52</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">天文学</span></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745823.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">柬埔寨持续吸引大型投资项目：中新网金边12月9日电 (张堰林 杨强)柬埔寨发展理事会当地时间9日发布的报告显示，今年11月份该国共批准登记21个投资项目，协议投资总额9.68亿美元。重点项目包括一座装机容量为150兆瓦的风力发电站，投资额为1.82亿美元。</div><div class="news-meta"><span class="time">2026-12-09 21:51</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">柬埔寨</span></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745821.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">日本多个机场值机系统一度故障 大量航班取消：中新网东京12月9日电 (记者 朱晨曦)当地时间9日下午，包括日本东京羽田机场在内的日本多个机场的安检及登机口相关系统出现故障，造成当日大量航班取消。</div><div class="news-meta"><span class="time">2026-12-09 21:50</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">日本机场</span></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745818.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">日本广岛发生枪击案致两人死亡，自制枪支问题引发治安担忧：中新网12月9日电 综合日媒报道，日本广岛市当地时间9日发生一起枪击事件，已造成两名男子死亡。</div><div class="news-meta"><span class="time">2026-12-09 21:18</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti down">利空</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745791.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">热门中概股美股盘前涨跌不一，京东涨超1%：36氪获悉，热门中概股美股盘前涨跌不一，截至发稿，京东涨超1%，网易涨0.76%，阿里巴巴涨0.63%，百度涨0.56%，理想汽车、蔚来跌超1%，小鹏集团跌0.63%，哔哩哔哩跌0.49%，拼多多跌0.03%。</div><div class="news-meta"><span class="time">2026-12-09 20:56</span><span class="src">36氪</span><span class="badge unverified">待核实</span><span class="badge continuing">持续关注 · 第 3 天</span><span class="src-list">首次 11-30</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">中概股</span><span class="tag stock">京东</span><span class="tag stock">网易</span><span class="tag stock">阿里巴巴</span><span class="tag stock">百度</span><span class="tag stock">理想汽车</span><span class="tag stock">蔚来</span><span class="tag stock">小鹏集团</span><span class="tag stock">哔哩哔哩</span><span class="tag stock">拼多多</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104994889467398?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">美股大型科技股盘前多数下跌，微软跌超2%：36氪获悉，美股大型科技股盘前多数下跌，截至发稿，微软跌超2%，特斯拉跌超1%，Meta跌0.78%，亚马逊跌0.46%，苹果跌0.36%，谷歌跌0.22%，英伟达涨超1%。</div><div class="news-meta"><span class="time">2026-12-09 20:50</span><span class="src">36氪</span><span class="badge unverified">待核实</span><span class="badge senti down">利空</span><span class="tags"><span class="tag">美股</span><span class="tag stock">微软</span><span class="tag stock">特斯拉</span><span class="tag stock">Meta</span><span class="tag stock">亚马逊</span><span class="tag stock">苹果</span><span class="tag stock">谷歌</span><span class="tag stock">英伟达</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104989104572162?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">欧洲议会就EV优待政策排除在日组装车达成一致：围绕欧盟正在探讨的对欧洲制造纯电动汽车（EV）等给予优待的政策，欧洲议会主要党团已就将在日本等地组装的车辆排除在对象之外达成一致。此事预计本月内将在议会全体会议上进行表决。（财联社）</div><div class="news-meta"><span class="time">2026-12-09 20:47</span><span class="src">36氪</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">欧洲议会</span><span class="tag">EV</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104938817390338?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">英伟达盘前转为上涨1%，此前一度跌超1%：36氪获悉，英伟达盘前转为上涨1%，此前一度跌超1%。</div><div class="news-meta"><span class="time">2026-12-09 20:42</span><span class="src">36氪</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">英伟达</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104981350647304?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">Spotify计划裁员5%，2027年或将进一步缩减人员：Spotify周三宣布，计划裁员约5%，同时推进大规模架构调整，拟关闭荷兰办公室，并且预计明年会有进一步人员缩减。Spotify联合首席执行官亚历克斯・诺斯特伦与古斯塔夫・索德斯特伦在官方博文当中公布消息，公司将重组管理层，“简化”整体运营。两位联合CEO表示：“这意味着我们将要告别约5%的员工，大约400名同事。这是我们做出的最为艰难的决策。”他们补充：“部分国家还将推出调整方案，需要经过员工委员会磋商流程，2027年或将波及约250个岗位。”（新浪财经）</div><div class="news-meta"><span class="time">2026-12-09 20:42</span><span class="src">36氪</span><span class="badge unverified">待核实</span><span class="badge senti down">利空</span><span class="tags"><span class="tag stock">Spotify</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104936807581445?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">小鹏副总裁于涛回应BIS新规：两代图灵芯片均获CCATS认证，供应链正常：36氪获悉，针对BIS新规影响，小鹏集团副总裁于涛在微博发文回应称，小鹏图灵芯片T100及下一代芯片T200均已获得BIS的CCATS分类认证，目前芯片生产与供应链一切正常。于涛表示，小鹏在芯片设计阶段已考虑合规要求，并提前一年多推进了相关申请。据了解，大众汽车集团是小鹏图灵芯片和第二代VLA对外合作的首发客户，目前该芯片已在大众旗下车型实现量产应用。</div><div class="news-meta"><span class="time">2026-12-09 20:38</span><span class="src">36氪</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag stock">小鹏</span></span><a class="src-link" href="https://36kr.com/newsflashes/4104977242916608?f=rss" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">日本自民党总部及首相官邸遇袭案被告获刑15年：中新社东京12月9日电 (记者 朱晨曦)据日本《朝日新闻》报道，东京地方法院9日对向日本自民党总部投掷燃烧瓶并开车冲撞首相官邸的被告人臼田敦伸作出判决，判处其15年监禁。</div><div class="news-meta"><span class="time">2026-12-09 20:27</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti down">利空</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745706.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">委内瑞拉犯罪团伙“平原火车”头目被击毙：中新社北京12月9日电 加拉加斯消息：当地时间12月8日，委内瑞拉内政、司法与和平部发表声明，宣布该国犯罪团伙“平原火车”头目奥斯卡·诺格拉7日在该国玻利瓦尔州被国家安全部队击毙，这标志着他领导的犯罪团伙已被彻底铲除。</div><div class="news-meta"><span class="time">2026-12-09 18:27</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745618.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">巴西向古巴捐赠医疗物资</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/61172f9010fb41589b66e26f5206eea0/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">欧盟将两美企列为首批云计算服务“守门人”企业</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/96c92651b9f94b37ba802639d20f58ee/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">加拿大统计局：加对美国以外国家出口持续增长</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/d3d840235e954c9da203c48a102f4501/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">美国白宫通讯主任张振熙宣布将离职</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/f6c58e1ade3f4758b194356b15f97a9f/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">沙特民防总局：利雅得一大楼遭胡塞武装袭击 13人受伤</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/70e2d969d3044862a60650f15db1ab03/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">古巴就飞机侵犯领空事件向美加两国提出交涉</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/6ff9b024169c408e8e40c818ca1460b1/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">印度学者：中国在人工智能的倡议和发展走在世界前列</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"><span class="tag">人工智能</span></span><a class="src-link" href="http://world.people.com.cn/n1/2026/1209/c1002-40848340.html" target="_blank" rel="noopener">原文↗</a></div></div></section><section class="news-group"><h3>其他<span class="count">14</span></h3><div class="news-card"><div class="news-text">【周四重要财经信息提醒（以下均为北京时间）】 ① 07:50 日本四季度BSI大型制造业信心指数； ② 可能发布 中国11月M2等货币供应，1-11月社会融资规模增量、新增人民币贷； ③ 时间待定 固态锂电池和电池组安全技术规范国家标准启动会即将召开； ④ 13:30 台积电公布11月销售额； ⑤ 15:00 德国11月CPI终值； ⑥ 时间待定 国内成品油将开启新一轮调价窗口，欧元集团开会； ⑦ 16:30 瑞士央行公布政策利率； ⑧ 17:00 瑞士央行行长Schlegel讲话，俄罗斯总统普京年度记者会暨“直播连线”活动； ⑨ 时间待定 特斯拉Cybercab在美国迈阿密开始商业运营； ⑩ 20:00 土耳其央行公布利率决议；21:30 美国11月CPI，11月28日当周续请失业救济人数；次日03:00 美国11月政府预算。</div><div class="news-meta"><span class="time">2026-12-10 06:34</span><span class="src">新浪财经</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span></div></div><div class="news-card"><div class="news-text">围绕身边小事 营造暖心园区（协商在基层）</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848657.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">促进养老服务业高质量发展（提案提要）</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848656.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">充电桩扩容，安全底线不可逾越（建言）</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848655.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">推动“三农”发展迈上新台阶（议政）</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848654.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">让徒步登山更安全更规范</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848653.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">失业断供，房子一定会被拍卖吗？（以案说法）</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848652.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">听见法治文明对话的“和声”（金台锐评）</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848651.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">让矛盾纠纷从源头化解、多元化解（法治头条）</div><div class="news-meta"><span class="time">2026-12-10 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://society.people.com.cn/n1/2026/1210/c1008-40848650.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">猫粮广告镜头对准女性裙底，品牌致歉称“AI自动生成”......AI不是躲避责任的“免死金牌”：近日，宠物食品品牌“顽皮”在其官方旗舰店发布的视频中，将镜头聚焦女性裙底，被质疑低俗擦边。</div><div class="news-meta"><span class="time">2026-12-09 23:07</span><span class="src">中新网滚动</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/sh/2026/12-09/10745863.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">“中国西藏之窗”在尼泊尔开放运营：中新社加德满都12月9日电 (记者 崔楠)“中国西藏之窗”9日在尼泊尔首都加德满都正式开放运营。</div><div class="news-meta"><span class="time">2026-12-09 21:39</span><span class="src">中新网国际</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.chinanews.com.cn/gj/2026/12-09/10745802.shtml" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">高端访谈丨愿推动塞中合作继续深化、再上新台阶——访塞尔维亚国民议会议长丘皮奇</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/3373ab39dc344a75881ba255c2e25448/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">日本理应以反省的态度正视历史”——访日本前首相鸠山由纪夫</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">新华网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="https://www.news.cn/world/20261209/1495093af4814f7aa4f1ff68b697e6b9/c.html" target="_blank" rel="noopener">原文↗</a></div></div><div class="news-card"><div class="news-text">2026年“中非人文交流年”闭幕式在京举行</div><div class="news-meta"><span class="time">2026-12-09 00:00</span><span class="src">人民网</span><span class="badge unverified">待核实</span><span class="badge senti flat">中性</span><span class="tags"></span><a class="src-link" href="http://world.people.com.cn/n1/2026/1209/c1002-40848369.html" target="_blank" rel="noopener">原文↗</a></div></div></section>
+    </details>
+  </section>
+</main>
+
+<footer class="risk">
+  <h3>风险声明</h3>
+  <p>本报告由 AI 自动生成，仅供参考，不构成任何投资建议。新闻解读可能存在偏差，
+  市场有风险，投资需谨慎，请独立判断。所有 AI 结论均基于文中列出的新闻原文，
+  未经过人工核实，单一来源信息标注"待核实"。决策权归您本人。</p>
+</footer>
+</body>
+</html>
