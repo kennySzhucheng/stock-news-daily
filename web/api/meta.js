@@ -1,1 +1,1 @@
-window.__DATA__=window.__DATA__||{};window.__DATA__["meta"]={"date":"2026-12-11","analysis_ready":true,"news_count":175,"ask_enabled":false};
+window.__DATA__=window.__DATA__||{};window.__DATA__["meta"]={"date":"2026-12-12","analysis_ready":true,"news_count":180,"ask_enabled":false};
