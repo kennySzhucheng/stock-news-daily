@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-14",
+  "slot": "pm",
+  "push_ok": true,
+  "push_detail": "pushid=75217040",
+  "sentiment_ok": true,
+  "warn": "",
+  "analysis_ok": true,
+  "analysis_chars": 3592,
+  "analysis_conclusion_ok": true,
+  "analysis_violations": "",
+  "news_count": 180,
+  "quotes_count": 25,
+  "llm_batches": 9,
+  "llm_failed_batches": 0,
+  "run_number": "380",
+  "event": "schedule",
+  "generated_at": "2026-12-14 07:22:16"
+}
